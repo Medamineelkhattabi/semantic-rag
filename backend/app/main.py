@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.responses import Response
 from pydantic import BaseModel, Field, field_validator
 
 from .config import settings
@@ -48,6 +49,17 @@ _configure_logging()
 
 # The lambda reads the module attribute, so tests can substitute the engine.
 jobs = BenchmarkJobs(lambda: engine)
+
+
+class UTF8JSONResponse(JSONResponse):
+    """JSON that says which charset it uses.
+
+    JSON is UTF-8 by definition, so most clients assume it. Windows PowerShell 5.1
+    does not: it reads an undeclared reply as ISO-8859-1, which garbles characters
+    such as the non-breaking hyphen that model answers often contain.
+    """
+
+    media_type = "application/json; charset=utf-8"
 
 
 class CompareRequest(BaseModel):
@@ -101,7 +113,17 @@ app = FastAPI(
     description="Side-by-side comparison of Basic RAG and Semantic (graph) RAG.",
     version=APP_VERSION,
     lifespan=lifespan,
+    default_response_class=UTF8JSONResponse,
 )
+
+
+@app.middleware("http")
+async def declare_utf8(request: Request, call_next) -> Response:
+    """The framework's own error replies are JSON without a charset too."""
+    response = await call_next(request)
+    if response.headers.get("content-type") == "application/json":
+        response.headers["content-type"] = UTF8JSONResponse.media_type
+    return response
 
 app.add_middleware(
     CORSMiddleware,
@@ -116,7 +138,7 @@ app.add_middleware(
 # Errors: one place decides which status each failure maps to.
 # ----------------------------------------------------------------------
 def _error(status_code: int, detail: str) -> JSONResponse:
-    return JSONResponse(status_code=status_code, content={"detail": detail})
+    return UTF8JSONResponse(status_code=status_code, content={"detail": detail})
 
 
 @app.exception_handler(SelectionError)

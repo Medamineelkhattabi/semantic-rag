@@ -404,6 +404,34 @@ def test_job_route_applies_the_same_selection_rules(client, fake_llm, kwargs):
     assert fake_llm.calls == []
 
 
+@pytest.mark.parametrize(
+    "request_kwargs",
+    [
+        ("get", "/api/status", {}),
+        ("get", "/api/nothing-here", {}),
+        ("get", "/api/dataset/missing", {}),
+        ("post", "/api/compare", {"json": {"question": "x"}}),
+        ("post", "/api/benchmark/jobs", {"json": {"questionIds": []}}),
+        ("get", "/api/benchmark/jobs/missing", {}),
+    ],
+    ids=lambda case: f"{case[0]} {case[1]}",
+)
+def test_every_json_reply_declares_its_charset(client, request_kwargs):
+    method, url, options = request_kwargs
+
+    response = getattr(client, method)(url, **options)
+
+    assert response.headers["content-type"] == "application/json; charset=utf-8"
+
+
+def test_text_outside_ascii_survives_the_round_trip(client):
+    hyphen = "R\u2011" + "17 \u00e9t\u00e9"
+    payload = client.post("/api/compare", json={"question": f"Who owns {hyphen}?"})
+
+    assert payload.json()["question"] == f"Who owns {hyphen}?"
+    assert payload.content.decode("utf-8").count("\u2011") >= 1
+
+
 def test_compare_blank_question_runs_nothing(client, fake_llm):
     assert client.post("/api/compare", json={"question": "       "}).status_code == 422
     assert fake_llm.calls == []

@@ -256,16 +256,21 @@ What this does and does not show:
 
 ### One run with a language model (2026-12-02)
 
-A single run of the current code (commit `2c16c84` plus the uncommitted changes of
-that day) on 15 questions, with Groq's OpenAI-compatible endpoint: answers by
+A single run of the backend as committed in `da28c20` (the response charset header
+described below was added afterwards) on 15 questions, with Groq's OpenAI-compatible
+endpoint: answers by
 `openai/gpt-oss-20b`, extraction by `openai/gpt-oss-120b`, embeddings
 `local:BAAI/bge-small-en-v1.5`, `TOP_K=5`, `GRAPH_MAX_HOPS=5`, temperature 0.
 Extraction used the model for all 12 documents (no fallback) and produced 40
 entities and 48 relationships. All 48 relations of the reference graph were
 recovered; 8 of them use a shorter supplier name ("Cygnus Aerospace" rather than
 "Cygnus Aerospace Ltd"), as the extraction prompt asks. No run failed, so all 15
-questions are compared. The raw output is
+questions are compared. The output is
 [`benchmarks/2026-12-02-groq-gpt-oss.json`](benchmarks/2026-12-02-groq-gpt-oss.json).
+Its answer texts were repaired after capture: Windows PowerShell 5.1 had read the
+reply as ISO-8859-1 and garbled non-breaking hyphens. The backend scored the answers
+before that, and scoring the repaired texts again reproduces every stored score and
+missed point. The backend now declares UTF-8, so the saved copy no longer needs this.
 
 | Metric | Basic RAG | Semantic RAG |
 |---|---|---|
@@ -298,9 +303,6 @@ Do not read this as a measured advantage:
 - Groups of 1 to 5 questions are too small to compare, and one question moves an
   average by up to 0.067. On Q14 the graph side scored 0.00 against 0.33.
 
-An earlier run by the author, not kept, gave similar figures (answer correctness 0.672
-against 0.911).
-
 ---
 
 ## Reproduce the evaluation
@@ -330,7 +332,7 @@ It should print the retrieval table above.
 it and press **Download JSON**. Or, from PowerShell with the backend running:
 
 ```powershell
-Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/benchmark/run -TimeoutSec 3600 | ConvertTo-Json -Depth 8 | Set-Content benchmark-run.json -Encoding utf8
+curl.exe -X POST http://127.0.0.1:8000/api/benchmark/run --max-time 3600 -o benchmark-run.json
 ```
 
 This makes 30 answer calls, in addition to extraction. Before comparing numbers,
@@ -663,7 +665,7 @@ best with a model that emits unfenced JSON.
 
 ## Tests
 
-435 backend tests and 49 frontend tests passed on 2026-12-02, on Windows 11
+443 backend tests and 49 frontend tests passed on 2026-12-02, on Windows 11
 (Python 3.12, Node 24) and on Linux (Python 3.12 with networking disabled; Node 22).
 Backend line coverage was 96%. Inside the Docker image, which holds no `scripts/`,
 the end-to-end module is skipped.

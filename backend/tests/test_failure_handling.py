@@ -66,6 +66,23 @@ def test_blank_space_around_a_key_is_removed(ending):
     assert configured.llm_api_key == configured.cf_access_client_secret == SECRET
 
 
+def test_a_key_with_a_trailing_newline_is_sent_clean(monkeypatch):
+    """Sent as it was read, the newline made the HTTP library quote the whole key."""
+    configured = make_settings(llm_api_key=SECRET + "\n")
+    monkeypatch.setattr(settings, "llm_api_key", configured.llm_api_key)
+    seen = {}
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        seen.update(request.headers)
+        return httpx.Response(200, json={"data": [{"id": "m"}]})
+
+    client = LLMClient()
+    client._client = httpx.Client(transport=httpx.MockTransport(answer))
+
+    assert client.health()["reachable"] is True
+    assert seen["authorization"] == f"Bearer {SECRET}"
+
+
 @pytest.mark.parametrize(
     "field", ["llm_api_key", "embedding_api_key", "cf_access_client_secret"]
 )
