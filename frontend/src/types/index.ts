@@ -93,13 +93,18 @@ export interface SemanticResult {
 
 export interface CompareResponse {
   question: string
-  basic: BasicResult
-  semantic: SemanticResult
+  /** ``null`` when that pipeline failed; see ``errors``. */
+  basic: BasicResult | null
+  semantic: SemanticResult | null
+  errors: { basic?: string; semantic?: string }
+  warnings: string[]
   shared: {
     llmModel: string
     embeddingModel: string
     documents: number
     temperature: number
+    systemPrompt: string
+    instruction: string
   }
 }
 
@@ -141,35 +146,61 @@ export interface QuestionScore {
   pipeline: string
   hops: number
   difficulty: string
-  precision: number
-  recall: number
-  f1: number
-  mrr: number
-  context_coverage: number
-  answer_correctness: number
-  latency_ms: number
-  retrieval_ms: number
-  generation_ms: number
+  /** Every metric is ``null`` when the run failed. */
+  precision: number | null
+  recall: number | null
+  f1: number | null
+  mrr: number | null
+  context_coverage: number | null
+  answer_correctness: number | null
+  latency_ms: number | null
+  retrieval_ms: number | null
+  generation_ms: number | null
+  context_chars: number | null
   retrieved_docs: string[]
   relevant_docs: string[]
   missed_keypoints: string[]
   answer: string
   error: string
+  /** The model stopped at its token limit. */
+  truncated: boolean
 }
 
 export interface MetricSummary {
-  precision: number
-  recall: number
-  f1: number
-  mrr: number
-  context_coverage: number
-  answer_correctness: number
-  latency_ms: number
-  retrieval_ms: number
-  generation_ms: number
+  /** Every mean is ``null`` when no question could be compared. */
+  precision: number | null
+  recall: number | null
+  f1: number | null
+  mrr: number | null
+  context_coverage: number | null
+  answer_correctness: number | null
+  latency_ms: number | null
+  retrieval_ms: number | null
+  generation_ms: number | null
+  context_chars: number | null
+  /** Questions averaged: those both pipelines produced a result for. */
   questions: number
-  /** Questions excluded from the mean because they errored (e.g. gateway 503). */
+  /** Questions this pipeline failed on (e.g. gateway 503). */
   errored: number
+  /** Questions left out of both pipelines' means because either one failed. */
+  excluded: number
+}
+
+/** The settings a benchmark ran under. */
+export interface RunDescription {
+  startedAt: string
+  appVersion: string
+  llmModel: string
+  extractionModel: string
+  embeddingModel: string
+  temperature: number
+  maxTokens: number
+  chunkSize: number
+  chunkOverlap: number
+  topK: number
+  graphMaxHops: number
+  corpus: { documents: number; characters: number; sha256: string }
+  extractionMethods: string[]
 }
 
 export interface BenchmarkResponse {
@@ -185,7 +216,37 @@ export interface BenchmarkResponse {
   summary: { basic: MetricSummary; semantic: MetricSummary }
   byDifficulty: Record<string, Record<string, MetricSummary>>
   byHops: Record<string, Record<string, MetricSummary>>
-  meta: { questionCount: number; wallClockMs: number; errors: string[] }
+  meta: {
+    questionCount: number
+    /** The questions behind every average, for both pipelines. */
+    comparedQuestionIds: string[]
+    /** Questions left out, with the pipelines that produced no result. */
+    excluded: { id: string; failed: string[] }[]
+    cancelled: boolean
+    /** Why the run stopped early, or an empty string. */
+    stopped: string
+    /** Results carried over from the run this one retried. */
+    reused: { id: string; pipeline: string }[]
+    wallClockMs: number
+    errors: string[]
+    warnings?: string[]
+    retryOf?: string | null
+    run?: RunDescription
+  }
+}
+
+export interface BenchmarkJob {
+  id: string
+  status: 'running' | 'completed' | 'cancelled' | 'failed'
+  questionIds: string[]
+  retryOf: string | null
+  progress: { done: number; total: number; current: string }
+  cancelRequested: boolean
+  createdAt: string
+  finishedAt: string
+  error: string
+  /** Present on a single job once it has finished. */
+  result?: BenchmarkResponse | null
 }
 
 export interface EngineStatus {
@@ -193,6 +254,8 @@ export interface EngineStatus {
   stage: string
   error: string
   builtAt: number | null
+  rebuilding: boolean
+  warnings: string[]
   basic: Record<string, unknown>
   semantic: Record<string, unknown>
 }
@@ -209,7 +272,9 @@ export interface AppConfig {
   llmModel: string
   extractionModel: string
   embeddingModel: string
+  embeddingProvider: string
   temperature: number
+  maxTokens: number
   chunkSize: number
   chunkOverlap: number
   topK: number

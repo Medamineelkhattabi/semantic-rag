@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { AlertCircle } from 'lucide-react'
 
 export const ENTITY_COLORS: Record<string, { bg: string; border: string; text: string; dot: string }> = {
   Project: { bg: 'bg-sky-50', border: 'border-sky-300', text: 'text-sky-700', dot: '#38bdf8' },
@@ -125,8 +126,14 @@ export function Spinner({ className = 'h-4 w-4' }: { className?: string }) {
   )
 }
 
-export function ScoreBar({ value, tone }: { value: number; tone: 'basic' | 'semantic' }) {
-  const pct = Math.max(0, Math.min(1, value)) * 100
+export function ScoreBar({
+  value,
+  tone,
+}: {
+  value: number | null
+  tone: 'basic' | 'semantic'
+}) {
+  const pct = Math.max(0, Math.min(1, value ?? 0)) * 100
   const color = tone === 'basic' ? 'bg-amber-400/70' : 'bg-emerald-400/70'
   return (
     <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
@@ -144,13 +151,55 @@ export function EmptyState({ title, body }: { title: string; body: string }) {
   )
 }
 
-export function ms(value?: number) {
+/** A failure, with an optional way to try again. */
+export function ErrorNotice({
+  title,
+  children,
+  actionLabel,
+  onAction,
+  className = '',
+}: {
+  title: string
+  children?: ReactNode
+  actionLabel?: string
+  onAction?: () => void
+  className?: string
+}) {
+  return (
+    <div
+      role="alert"
+      className={`rounded-xl border border-rose-300 bg-rose-50 p-4 ${className}`}
+    >
+      <div className="flex items-start gap-2">
+        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+        <div className="min-w-0">
+          <div className="text-[13px] font-semibold text-rose-700">{title}</div>
+          {children ? (
+            <div className="mt-0.5 break-words text-[13px] text-slate-800">{children}</div>
+          ) : null}
+          {actionLabel && onAction ? (
+            <button
+              onClick={onAction}
+              className="mt-2 rounded border border-slate-300 bg-white px-2 py-1 text-[13px] text-slate-800 hover:bg-slate-100"
+            >
+              {actionLabel}
+            </button>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** A duration; a dash when it was not measured. */
+export function ms(value?: number | null) {
   if (value === undefined || value === null) return '—'
   if (value >= 1000) return `${(value / 1000).toFixed(2)}s`
   return `${Math.round(value)}ms`
 }
 
-export function pct(value?: number) {
+/** A 0..1 score as a percentage; a dash when there is no result. */
+export function pct(value?: number | null) {
   if (value === undefined || value === null) return '—'
   return `${(value * 100).toFixed(0)}%`
 }

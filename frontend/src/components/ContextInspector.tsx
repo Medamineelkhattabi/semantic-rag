@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, Copy, Terminal } from 'lucide-react'
-import type { BasicResult, SemanticResult } from '../types'
+import type { BasicResult, CompareResponse, SemanticResult } from '../types'
 import { Card, SectionTitle } from './ui'
 
 function ContextPane({
@@ -30,7 +30,7 @@ function ContextPane({
   const border = tone === 'basic' ? 'border-amber-300' : 'border-emerald-300'
 
   return (
-    <div className={`flex min-h-0 flex-col rounded-lg border ${border} bg-slate-50`}>
+    <div className={`flex min-h-0 min-w-0 flex-col rounded-lg border ${border} bg-slate-50`}>
       <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-3 py-2">
         <span className={`text-[13px] font-semibold uppercase tracking-wider ${accent}`}>
           {title}
@@ -62,16 +62,21 @@ function ContextPane({
   )
 }
 
+const tokens = (stats: Record<string, unknown>) =>
+  String((stats.prompt_tokens as number | null | undefined) ?? '—')
+
 /**
- * Shows the exact prompt context each pipeline handed to the LLM. This is the
- * honest core of the comparison: same model, same question, different context.
+ * The retrieved context of each side, and the prompt wrapped around it. The
+ * model, system prompt and instruction are the same for both.
  */
 export function ContextInspector({
   basic,
   semantic,
+  shared,
 }: {
-  basic: BasicResult
-  semantic: SemanticResult
+  basic: BasicResult | null
+  semantic: SemanticResult | null
+  shared: CompareResponse['shared']
 }) {
   return (
     <Card className="p-5">
@@ -79,42 +84,53 @@ export function ContextInspector({
         icon={<Terminal className="h-3.5 w-3.5" />}
         right={
           <span className="text-[12px] text-slate-600">
-            Identical question and model — only the context differs
+            Same question, model and instructions — only the context differs
           </span>
         }
       >
-        Context Inspector — exactly what each pipeline sent to the LLM
+        Context Inspector — what each pipeline sent to the model
       </SectionTitle>
 
+      <details className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+        <summary className="cursor-pointer text-[13px] font-medium text-slate-800">
+          Prompt shared by both pipelines
+        </summary>
+        <pre className="mt-2 whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed text-slate-600">
+          {`[system]\n${shared.systemPrompt}\n\n[user]\nContext:\n\n<the context below>\n\nQuestion: <your question>\n\n${shared.instruction}`}
+        </pre>
+      </details>
+
       <div className="grid gap-4 lg:grid-cols-2">
-        <ContextPane
-          title="Basic RAG context"
-          tone="basic"
-          context={basic.context}
-          meta={[
-            { label: 'chars', value: basic.context.length.toLocaleString() },
-            { label: 'chunks', value: String(basic.chunks.length) },
-            { label: 'docs', value: String(basic.sources.length) },
-            {
-              label: 'prompt tokens',
-              value: String((basic.stats.prompt_tokens as number) ?? '—'),
-            },
-          ]}
-        />
-        <ContextPane
-          title="Semantic RAG context"
-          tone="semantic"
-          context={semantic.context}
-          meta={[
-            { label: 'chars', value: semantic.context.length.toLocaleString() },
-            { label: 'facts', value: String(semantic.relationships.length) },
-            { label: 'passages', value: String(semantic.passages.length) },
-            {
-              label: 'prompt tokens',
-              value: String((semantic.stats.prompt_tokens as number) ?? '—'),
-            },
-          ]}
-        />
+        {basic ? (
+          <ContextPane
+            title="Basic RAG context"
+            tone="basic"
+            context={basic.context}
+            meta={[
+              { label: 'chars', value: basic.context.length.toLocaleString() },
+              { label: 'chunks', value: String(basic.chunks.length) },
+              { label: 'docs', value: String(basic.sources.length) },
+              { label: 'prompt tokens', value: tokens(basic.stats) },
+            ]}
+          />
+        ) : (
+          <p className="text-[13px] text-slate-600">Basic RAG failed: no context to show.</p>
+        )}
+        {semantic ? (
+          <ContextPane
+            title="Semantic RAG context"
+            tone="semantic"
+            context={semantic.context}
+            meta={[
+              { label: 'chars', value: semantic.context.length.toLocaleString() },
+              { label: 'facts', value: String(semantic.relationships.length) },
+              { label: 'passages', value: String(semantic.passages.length) },
+              { label: 'prompt tokens', value: tokens(semantic.stats) },
+            ]}
+          />
+        ) : (
+          <p className="text-[13px] text-slate-600">Semantic RAG failed: no context to show.</p>
+        )}
       </div>
     </Card>
   )

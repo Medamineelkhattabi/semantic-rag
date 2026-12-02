@@ -150,7 +150,8 @@ def main(out: Path) -> None:
     d.text((70, 96), "Retrieval is not one thing.", font=F_TITLE, fill=INK)
     d.text(
         (70, 180),
-        "Same documents. Same embedding model. Same LLM. Only the retrieval differs.",
+        "Same documents, models and instructions. Retrieval differs, and so does "
+        "how much context it sends.",
         font=F_SUB,
         fill=MUTED,
     )
@@ -177,7 +178,8 @@ def main(out: Path) -> None:
 
     d.text(
         (70, 402),
-        "One real question spans five documents. No single document holds two consecutive links.",
+        "An example chain whose links are stated in different registers of a "
+        "synthetic corpus.",
         font=F_SMALL,
         fill=MUTED,
     )
@@ -216,19 +218,14 @@ def main(out: Path) -> None:
                 chevron(d, sx + 9, y1 + 65, "#cbd5e1", 6, 2)
                 sx += 28
 
-        d.text((x1 + 700, y1 + 98), "then the same LLM, the same prompt", font=F_SMALL, fill=FAINT)
+        closing = "then the same model and instructions"
+        d.text((x1 + 700, y1 + 98), closing, font=F_SMALL, fill=FAINT)
 
-    # --- footer metrics -------------------------------------------------
+    # --- footer -------------------------------------------------------
+    # No scores here: a picture cannot say which run produced them.
     y = 902
-    d.text((70, y - 4), "ANSWER CORRECTNESS", font=F_TAG, fill=MUTED)
-    d.text((70, y + 22), "15 questions \u00b7 ground truth \u00b7 same LLM", font=F_SMALL, fill=FAINT)
-
-    for lx, label, a, b in ((520, "SINGLE-HOP", "1.00", "1.00"), (930, "FOUR-HOP", "0.21", "0.75")):
-        d.text((lx, y - 4), label, font=F_TAG, fill=MUTED)
-        d.text((lx, y + 18), a, font=F_BIG, fill=AMBER["tx"])
-        aw = width_of(d, a, F_BIG)
-        d.text((lx + aw + 18, y + 34), "vs", font=F_SMALL, fill=FAINT)
-        d.text((lx + aw + 62, y + 18), b, font=F_BIG, fill=EMER["tx"])
+    d.text((70, y - 4), "A DEMONSTRATION ON A SYNTHETIC CORPUS", font=F_TAG, fill=MUTED)
+    d.text((70, y + 22), "not a benchmark result", font=F_SMALL, fill=FAINT)
 
     d.text((1340, y - 4), "MIT \u00b7 OPEN SOURCE", font=F_TAG, fill=MUTED)
     d.text((1340, y + 22), "built with Semantica", font=F_SMALL, fill=FAINT)

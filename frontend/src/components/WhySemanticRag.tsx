@@ -3,8 +3,11 @@ import type { GraphPath } from '../types'
 import { entityColor } from './ui'
 
 /**
- * The headline visual: the exact entity chain the graph walked to answer.
- * e.g. Project Phoenix -> C-17 -> Alpha Precision Systems -> C-2048 -> R-17
+ * One candidate chain from the graph, e.g.
+ * Project Phoenix -> C-17 -> Alpha Precision Systems -> C-2048 -> R-17
+ *
+ * It is chosen after the answer is written, as the path whose entities the
+ * answer names most. The prompt also held other paths and facts.
  */
 export function WhySemanticRag({
   path,
@@ -12,7 +15,8 @@ export function WhySemanticRag({
   semanticSources,
 }: {
   path: GraphPath | null
-  basicSources: string[]
+  /** ``null`` when Basic RAG failed. */
+  basicSources: string[] | null
   semanticSources: string[]
 }) {
   if (!path || path.nodes.length < 2) return null
@@ -22,15 +26,18 @@ export function WhySemanticRag({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-emerald-700" />
-          <h2 className="text-[15px] font-semibold text-slate-900">Why Semantic RAG?</h2>
+          <h2 className="text-[15px] font-semibold text-slate-900">Candidate graph path</h2>
           <span className="text-[13px] text-slate-600">
-            The answer follows a {path.hops}-hop chain across{' '}
-            {new Set(path.steps.flatMap((s) => s.docIds)).size} documents
+            {path.hops} hop{path.hops === 1 ? '' : 's'} across{' '}
+            {new Set(path.steps.flatMap((s) => s.docIds)).size} document(s) — the path whose
+            entities the answer names most
           </span>
         </div>
         <div className="flex items-center gap-2 text-[13px]">
           <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-amber-700">
-            Basic reached {basicSources.length} doc{basicSources.length === 1 ? '' : 's'}
+            {basicSources
+              ? `Basic reached ${basicSources.length} doc${basicSources.length === 1 ? '' : 's'}`
+              : 'Basic failed'}
           </span>
           <span className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-1 text-emerald-700">
             Semantic reached {semanticSources.length} doc{semanticSources.length === 1 ? '' : 's'}

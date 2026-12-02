@@ -1,0 +1,1531 @@
+{
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What is the severity and current status of risk R-17?",
+      "hops": 1,
+      "difficulty": "easy",
+      "relevantDocs": [
+        "05-risk-register"
+      ],
+      "basic": {
+        "question_id": "Q01",
+        "question": "What is the severity and current status of risk R-17?",
+        "pipeline": "basic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "mrr": 0.5,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 869.07,
+        "retrieval_ms": 14.6,
+        "generation_ms": 854.41,
+        "context_chars": 3124,
+        "retrieved_docs": [
+          "06-incident-log",
+          "05-risk-register",
+          "04-contract-register"
+        ],
+        "relevant_docs": [
+          "05-risk-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Risk R‑17 (Single‑source dependency)**  \n- **Severity:** Critical  \n- **Current status:** Open — mitigation overdue  \n\n*Chain of relationships:*  \nRisk R‑17 is listed in the Risk Register (chunk 05‑risk‑register::c001) where its severity is recorded as **Critical** and its status as **Open — mitigation overdue**. The same entry notes that R‑17 is the highest‑severity open supply‑chain risk in FY2027 and was escalated to the Board in April 2027.  \n\n[05-risk-register::c001]",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q01",
+        "question": "What is the severity and current status of risk R-17?",
+        "pipeline": "semantic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.125,
+        "recall": 1.0,
+        "f1": 0.2222,
+        "mrr": 0.5,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 633.56,
+        "retrieval_ms": 3.18,
+        "generation_ms": 629.22,
+        "context_chars": 4497,
+        "retrieved_docs": [
+          "04-contract-register",
+          "05-risk-register",
+          "07-employee-directory",
+          "03-supplier-directory",
+          "02-component-register",
+          "01-project-portfolio",
+          "12-programme-status-phoenix",
+          "06-incident-log"
+        ],
+        "relevant_docs": [
+          "05-risk-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Risk R‑17**\n\n- **Severity:** Critical  \n- **Current status:** Open — mitigation overdue  \n\nThese details are taken directly from the risk register entry for R‑17 in source [05-risk-register].",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q02",
+      "question": "Who is the programme director of Project Phoenix?",
+      "hops": 1,
+      "difficulty": "easy",
+      "relevantDocs": [
+        "01-project-portfolio"
+      ],
+      "basic": {
+        "question_id": "Q02",
+        "question": "Who is the programme director of Project Phoenix?",
+        "pipeline": "basic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "mrr": 0.5,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 529.8,
+        "retrieval_ms": 16.5,
+        "generation_ms": 513.22,
+        "context_chars": 3240,
+        "retrieved_docs": [
+          "12-programme-status-phoenix",
+          "01-project-portfolio",
+          "07-employee-directory"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Programme director of Project Phoenix:** Elena Vasquez  \n**Chain of relationships:**  \n1. Project Phoenix → Programme director → Elena Vasquez  \n\nSources: [12-programme-status-phoenix], [07-employee-directory], [01-project-portfolio]",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q02",
+        "question": "Who is the programme director of Project Phoenix?",
+        "pipeline": "semantic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.125,
+        "recall": 1.0,
+        "f1": 0.2222,
+        "mrr": 0.25,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 20053.82,
+        "retrieval_ms": 93.18,
+        "generation_ms": 19959.57,
+        "context_chars": 10497,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "02-component-register",
+          "04-contract-register",
+          "01-project-portfolio",
+          "07-employee-directory",
+          "12-programme-status-phoenix",
+          "06-incident-log",
+          "05-risk-register"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio"
+        ],
+        "missed_keypoints": [],
+        "answer": "The programme director of Project Phoenix is **Elena Vasquez**.  \nChain of relationships: Project Phoenix ←[directs]← Elena Vasquez【01-project-portfolio】【07-employee-directory】",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q03",
+      "question": "What is the total contract value of contract C-2048 and when does it expire?",
+      "hops": 1,
+      "difficulty": "easy",
+      "relevantDocs": [
+        "04-contract-register"
+      ],
+      "basic": {
+        "question_id": "Q03",
+        "question": "What is the total contract value of contract C-2048 and when does it expire?",
+        "pipeline": "basic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 9482.11,
+        "retrieval_ms": 15.09,
+        "generation_ms": 9466.96,
+        "context_chars": 3233,
+        "retrieved_docs": [
+          "04-contract-register",
+          "05-risk-register"
+        ],
+        "relevant_docs": [
+          "04-contract-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "The total contract value of contract **C‑2048** is **EUR 31.4 million**, and it expires on **2028‑12‑31**【04-contract-register::c001】.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q03",
+        "question": "What is the total contract value of contract C-2048 and when does it expire?",
+        "pipeline": "semantic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.125,
+        "recall": 1.0,
+        "f1": 0.2222,
+        "mrr": 0.5,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 7719.53,
+        "retrieval_ms": 3.63,
+        "generation_ms": 7715.44,
+        "context_chars": 3928,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "04-contract-register",
+          "07-employee-directory",
+          "02-component-register",
+          "01-project-portfolio",
+          "12-programme-status-phoenix",
+          "06-incident-log",
+          "05-risk-register"
+        ],
+        "relevant_docs": [
+          "04-contract-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Answer**\n\nContract C‑2048 has a total value of **EUR 31.4 million** and it expires on **2028‑12‑31**.\n\n**Chain of relationships**\n\n1. Contract C‑2048 –[has total contract value]→ EUR 31.4 million  \n2. Contract C‑2048 –[has expiry date]→ 2028‑12‑31  \n\nThese facts are taken from the contract register entry for C‑2048【04-contract-register】.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q04",
+      "question": "What is the unit cost and lead time of component C-31?",
+      "hops": 1,
+      "difficulty": "easy",
+      "relevantDocs": [
+        "02-component-register"
+      ],
+      "basic": {
+        "question_id": "Q04",
+        "question": "What is the unit cost and lead time of component C-31?",
+        "pipeline": "basic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 13004.74,
+        "retrieval_ms": 10.33,
+        "generation_ms": 12994.31,
+        "context_chars": 3603,
+        "retrieved_docs": [
+          "02-component-register",
+          "04-contract-register"
+        ],
+        "relevant_docs": [
+          "02-component-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Component C‑31**\n\n- **Unit cost:** EUR 88,700  \n- **Lead time:** 31 weeks  \n\nThese figures are taken from the component register entry for C‑31 in chunk 02‑component‑register::c002. The entry lists the unit cost and lead time directly for this component. [02-component-register::c002]",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q04",
+        "question": "What is the unit cost and lead time of component C-31?",
+        "pipeline": "semantic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.1111,
+        "recall": 1.0,
+        "f1": 0.2,
+        "mrr": 0.5,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 13534.86,
+        "retrieval_ms": 3.8,
+        "generation_ms": 13530.62,
+        "context_chars": 4275,
+        "retrieved_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "11-engineering-change-notices",
+          "03-supplier-directory",
+          "07-employee-directory",
+          "05-risk-register",
+          "04-contract-register",
+          "12-programme-status-phoenix",
+          "06-incident-log"
+        ],
+        "relevant_docs": [
+          "02-component-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "The unit cost of component **C‑31** is **EUR 88,700** and its lead time is **31 weeks**【02-component-register】.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q05",
+      "question": "What is the on-time delivery performance and supplier rating of Cygnus Aerospace Ltd?",
+      "hops": 1,
+      "difficulty": "easy",
+      "relevantDocs": [
+        "03-supplier-directory"
+      ],
+      "basic": {
+        "question_id": "Q05",
+        "question": "What is the on-time delivery performance and supplier rating of Cygnus Aerospace Ltd?",
+        "pipeline": "basic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 7854.86,
+        "retrieval_ms": 11.37,
+        "generation_ms": 7843.44,
+        "context_chars": 3513,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "09-procurement-policy",
+          "02-component-register"
+        ],
+        "relevant_docs": [
+          "03-supplier-directory"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Cygnus Aerospace Ltd**\n\n- **On‑time delivery (rolling 12 months):** 78.2 %  \n- **Supplier performance rating:** C (Marginal, corrective action in progress)  \n\n*Chain of relationships:*  \nSupplier Directory → Cygnus Aerospace Ltd entry (document [03‑supplier-directory::c003]).",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q05",
+        "question": "What is the on-time delivery performance and supplier rating of Cygnus Aerospace Ltd?",
+        "pipeline": "semantic",
+        "hops": 1,
+        "difficulty": "easy",
+        "precision": 0.125,
+        "recall": 1.0,
+        "f1": 0.2222,
+        "mrr": 0.5,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 13641.29,
+        "retrieval_ms": 4.16,
+        "generation_ms": 13636.81,
+        "context_chars": 4140,
+        "retrieved_docs": [
+          "02-component-register",
+          "03-supplier-directory",
+          "07-employee-directory",
+          "05-risk-register",
+          "04-contract-register",
+          "01-project-portfolio",
+          "12-programme-status-phoenix",
+          "06-incident-log"
+        ],
+        "relevant_docs": [
+          "03-supplier-directory"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Cygnus Aerospace Ltd**  \n- **On‑time delivery performance:** 78.2 % (rolling 12 months)  \n- **Supplier performance rating:** C (Marginal, corrective action in progress)  \n\n*Chain of relationships:* Cygnus Aerospace Ltd → [03‑supplier‑directory] → performance metrics. [03‑supplier‑directory]",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q06",
+      "question": "Which supplier is responsible for the inertial navigation component used by Project Phoenix?",
+      "hops": 2,
+      "difficulty": "medium",
+      "relevantDocs": [
+        "01-project-portfolio",
+        "02-component-register"
+      ],
+      "basic": {
+        "question_id": "Q06",
+        "question": "Which supplier is responsible for the inertial navigation component used by Project Phoenix?",
+        "pipeline": "basic",
+        "hops": 2,
+        "difficulty": "medium",
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 7573.21,
+        "retrieval_ms": 22.24,
+        "generation_ms": 7550.92,
+        "context_chars": 3330,
+        "retrieved_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "12-programme-status-phoenix"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "Project Phoenix uses component C‑17 as its inertial navigation element.  \nComponent C‑17 is supplied by **Alpha Precision Systems**.\n\n**Chain of relationships**  \n1. Project Phoenix → uses component C‑17【01-project-portfolio::c002】  \n2. Component C‑17 → supplied by Alpha Precision Systems【02-component-register::c001】",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q06",
+        "question": "Which supplier is responsible for the inertial navigation component used by Project Phoenix?",
+        "pipeline": "semantic",
+        "hops": 2,
+        "difficulty": "medium",
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 22846.73,
+        "retrieval_ms": 44.87,
+        "generation_ms": 22800.85,
+        "context_chars": 8509,
+        "retrieved_docs": [
+          "02-component-register",
+          "06-incident-log",
+          "07-employee-directory",
+          "01-project-portfolio",
+          "03-supplier-directory",
+          "04-contract-register",
+          "12-programme-status-phoenix",
+          "05-risk-register"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "The inertial navigation component used by Project Phoenix is component **C‑17**, and it is supplied by **Alpha Precision Systems**.\n\n**Chain of relationships**\n\n1. Project Phoenix **uses** component C‑17 [01‑project‑portfolio]  \n2. Component C‑17 **is supplied by** Alpha Precision Systems [02‑component‑register]",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q07",
+      "question": "Which contract governs the supplier of component C-17?",
+      "hops": 2,
+      "difficulty": "medium",
+      "relevantDocs": [
+        "02-component-register",
+        "03-supplier-directory"
+      ],
+      "basic": {
+        "question_id": "Q07",
+        "question": "Which contract governs the supplier of component C-17?",
+        "pipeline": "basic",
+        "hops": 2,
+        "difficulty": "medium",
+        "precision": 0.3333,
+        "recall": 0.5,
+        "f1": 0.4,
+        "mrr": 1.0,
+        "context_coverage": 0.5,
+        "answer_correctness": 0.5,
+        "latency_ms": 9925.06,
+        "retrieval_ms": 11.54,
+        "generation_ms": 9913.47,
+        "context_chars": 3535,
+        "retrieved_docs": [
+          "02-component-register",
+          "01-project-portfolio",
+          "04-contract-register"
+        ],
+        "relevant_docs": [
+          "02-component-register",
+          "03-supplier-directory"
+        ],
+        "missed_keypoints": [
+          "C-2048"
+        ],
+        "answer": "The context does not specify which contract governs Alpha Precision Systems, the supplier of component C‑17. The supplier is identified in the component register (02‑component‑register::c001), but no contract entry in the contract register references Alpha Precision Systems. Therefore the required contract information is missing.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q07",
+        "question": "Which contract governs the supplier of component C-17?",
+        "pipeline": "semantic",
+        "hops": 2,
+        "difficulty": "medium",
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 20984.36,
+        "retrieval_ms": 22.61,
+        "generation_ms": 20960.68,
+        "context_chars": 8580,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "02-component-register",
+          "01-project-portfolio",
+          "04-contract-register",
+          "07-employee-directory",
+          "12-programme-status-phoenix",
+          "06-incident-log",
+          "05-risk-register"
+        ],
+        "relevant_docs": [
+          "02-component-register",
+          "03-supplier-directory"
+        ],
+        "missed_keypoints": [],
+        "answer": "The supplier of component **C‑17** is **Alpha Precision Systems**, and that supplier relationship is governed by **contract C‑2048**.\n\n**Chain of relationships**\n\n1. **C‑17** –[supplied_by]→ **Alpha Precision Systems**  \n2. **Alpha Precision Systems** –[governed_by]→ **C‑2048**\n\nSources: [02-component-register] C‑17, [03-supplier-directory] SUP‑ALPHA.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q08",
+      "question": "Which contract does Samuel Okonkwo manage, and which supplier does it govern?",
+      "hops": 2,
+      "difficulty": "medium",
+      "relevantDocs": [
+        "07-employee-directory",
+        "03-supplier-directory"
+      ],
+      "basic": {
+        "question_id": "Q08",
+        "question": "Which contract does Samuel Okonkwo manage, and which supplier does it govern?",
+        "pipeline": "basic",
+        "hops": 2,
+        "difficulty": "medium",
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 0.5,
+        "latency_ms": 9205.75,
+        "retrieval_ms": 25.76,
+        "generation_ms": 9179.86,
+        "context_chars": 3532,
+        "retrieved_docs": [
+          "07-employee-directory",
+          "09-procurement-policy",
+          "03-supplier-directory",
+          "04-contract-register"
+        ],
+        "relevant_docs": [
+          "07-employee-directory",
+          "03-supplier-directory"
+        ],
+        "missed_keypoints": [
+          "Alpha Precision Systems"
+        ],
+        "answer": "Samuel Okonkwo holds procurement accountability for contract **C‑2048**【07-employee-directory::c002】.  \nThe supplied documents do not specify which supplier is governed by contract C‑2048, so that information is missing from the context.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q08",
+        "question": "Which contract does Samuel Okonkwo manage, and which supplier does it govern?",
+        "pipeline": "semantic",
+        "hops": 2,
+        "difficulty": "medium",
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 21852.42,
+        "retrieval_ms": 23.7,
+        "generation_ms": 21828.19,
+        "context_chars": 8021,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "04-contract-register",
+          "05-risk-register",
+          "07-employee-directory",
+          "02-component-register",
+          "01-project-portfolio",
+          "12-programme-status-phoenix",
+          "06-incident-log"
+        ],
+        "relevant_docs": [
+          "07-employee-directory",
+          "03-supplier-directory"
+        ],
+        "missed_keypoints": [],
+        "answer": "Samuel Okonkwo manages contract **C‑2048**, and that contract governs the supplier **Alpha Precision Systems**.  \nChain of relationships:  \n\n```\nSamuel Okonkwo  --[manages_contract]-->  C‑2048  --[governed_by]-->  Alpha Precision Systems\n```  \n\n[03‑supplier‑directory] and [07‑employee‑directory] provide the evidence for these links.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q09",
+      "question": "Which component is shared between Project Phoenix and Project Titan, and which supplier and contract cover it?",
+      "hops": 3,
+      "difficulty": "hard",
+      "relevantDocs": [
+        "01-project-portfolio",
+        "02-component-register",
+        "03-supplier-directory"
+      ],
+      "basic": {
+        "question_id": "Q09",
+        "question": "Which component is shared between Project Phoenix and Project Titan, and which supplier and contract cover it?",
+        "pipeline": "basic",
+        "hops": 3,
+        "difficulty": "hard",
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "mrr": 1.0,
+        "context_coverage": 0.3333,
+        "answer_correctness": 0.3333,
+        "latency_ms": 7776.4,
+        "retrieval_ms": 13.7,
+        "generation_ms": 7762.65,
+        "context_chars": 3377,
+        "retrieved_docs": [
+          "01-project-portfolio"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "03-supplier-directory"
+        ],
+        "missed_keypoints": [
+          "Borealis Components",
+          "C-3120"
+        ],
+        "answer": "**Shared component**  \n- Component **C‑22** is used by both Project Titan and Project Phoenix for regulated power distribution.  \n  - Project Titan uses C‑22【01-project-portfolio::c004】.  \n  - Project Phoenix also uses C‑22【01-project-portfolio::c002】【01-project-portfolio::c001】.  \n\n**Supplier and contract**  \n- The supplied context does not contain any information about the supplier or the contract that covers component C‑22.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q09",
+        "question": "Which component is shared between Project Phoenix and Project Titan, and which supplier and contract cover it?",
+        "pipeline": "semantic",
+        "hops": 3,
+        "difficulty": "hard",
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1": 0.5455,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 23066.61,
+        "retrieval_ms": 66.54,
+        "generation_ms": 22996.35,
+        "context_chars": 9060,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "07-employee-directory",
+          "02-component-register",
+          "06-incident-log",
+          "01-project-portfolio",
+          "05-risk-register",
+          "04-contract-register",
+          "12-programme-status-phoenix"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "03-supplier-directory"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Shared component:**  \n- **C‑22** – the regulated power‑distribution module used by both projects.\n\n**Supplier covering the component:**  \n- **Borealis Components (Borealis Components GmbH)** supplies C‑22.\n\n**Contract covering the supplier and the component:**  \n- **Contract C‑3120** governs Borealis Components and therefore covers C‑22.\n\n**Explicit relationship chain**\n\n1. **Project Phoenix** –[uses]→ **C‑22** [01‑project‑portfolio]  \n2. **C‑22** –[supplied_by]→ **Borealis Components** [02‑component‑register]  \n3. **Borealis Components** –[governed_by]→ **Contract C‑3120** [03‑supplier‑directory]  \n\n4. **Project Titan** –[uses]→ **C‑22** [01‑project‑portfolio]  \n\nThus, component **C‑22** is shared between Project Phoenix and Project Titan, supplied by **Borealis Components**, and covered by **Contract C‑3120**.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q10",
+      "question": "Which supplier is responsible for the inertial navigation component used by Project Phoenix, what contract governs that relationship, and what risk is associated with that supplier?",
+      "hops": 4,
+      "difficulty": "hard",
+      "relevantDocs": [
+        "01-project-portfolio",
+        "02-component-register",
+        "03-supplier-directory",
+        "04-contract-register",
+        "05-risk-register"
+      ],
+      "basic": {
+        "question_id": "Q10",
+        "question": "Which supplier is responsible for the inertial navigation component used by Project Phoenix, what contract governs that relationship, and what risk is associated with that supplier?",
+        "pipeline": "basic",
+        "hops": 4,
+        "difficulty": "hard",
+        "precision": 0.6667,
+        "recall": 0.4,
+        "f1": 0.5,
+        "mrr": 1.0,
+        "context_coverage": 0.5,
+        "answer_correctness": 0.5,
+        "latency_ms": 12154.95,
+        "retrieval_ms": 0.28,
+        "generation_ms": 12154.63,
+        "context_chars": 3275,
+        "retrieved_docs": [
+          "01-project-portfolio",
+          "12-programme-status-phoenix",
+          "03-supplier-directory"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "03-supplier-directory",
+          "04-contract-register",
+          "05-risk-register"
+        ],
+        "missed_keypoints": [
+          "C-2048",
+          "R-17"
+        ],
+        "answer": "**Supplier responsible for the inertial navigation component (C‑17) used by Project Phoenix**  \n- **Supplier:** Alpha Precision Systems (SUP‑ALPHA) – a precision inertial‑sensing manufacturer based in Grenoble, France.  \n  *Source: [03‑supplier‑directory::c000]*  \n\n**Contract governing that relationship**  \n- The supplied context does not contain any explicit contract name, number, or description that links Alpha Precision Systems to Project Phoenix.  \n  *Missing information: contract governing the supplier‑programme relationship.*  \n\n**Risk associated with that supplier**  \n- The programme status document lists a risk titled “Supply continuity for the inertial navigation element” that is carried at enterprise level and has overdue mitigation.  \n  *Source: [12‑programme‑status‑phoenix::c003]*  \n\n**Chain of relationships**  \n1. **Project Phoenix** requires component **C‑17** (inertial navigation).  \n2. Component **C‑17** is supplied by **Alpha Precision Systems** (SUP‑ALPHA).  \n3. The risk “Supply continuity for the inertial navigation element” is linked to the supplier of C‑17.  \n\nThus, Alpha Precision Systems is the responsible supplier, the contract governing the relationship is not specified in the provided context, and the associated risk is supply continuity for the inertial navigation element.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q10",
+        "question": "Which supplier is responsible for the inertial navigation component used by Project Phoenix, what contract governs that relationship, and what risk is associated with that supplier?",
+        "pipeline": "semantic",
+        "hops": 4,
+        "difficulty": "hard",
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 24165.93,
+        "retrieval_ms": 68.46,
+        "generation_ms": 24087.13,
+        "context_chars": 8745,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "02-component-register",
+          "04-contract-register",
+          "06-incident-log",
+          "07-employee-directory",
+          "01-project-portfolio",
+          "05-risk-register",
+          "12-programme-status-phoenix"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "03-supplier-directory",
+          "04-contract-register",
+          "05-risk-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Supplier, governing contract, and associated risk for Project Phoenix’s inertial navigation component**\n\n| Element | Source |\n|---------|--------|\n| **Supplier** – Alpha Precision Systems | [02‑component‑register] (C‑17 is supplied by Alpha Precision Systems) |\n| **Governing contract** – C‑2048 | [03‑supplier‑directory] (Alpha Precision Systems is governed by contract C‑2048) |\n| **Associated risk** – R‑17 | [04‑contract‑register] (Contract C‑2048 has risk R‑17) |\n\n**Explicit relationship chain**\n\n1. **Project Phoenix** uses component **C‑17**.  \n   *[01‑project‑portfolio]*  \n2. Component **C‑17** is **supplied by** **Alpha Precision Systems**.  \n   *[02‑component‑register]*  \n3. **Alpha Precision Systems** is **governed by** contract **C‑2048**.  \n   *[03‑supplier‑directory]*  \n4. Contract **C‑2048** has risk **R‑17**.  \n   *[04‑contract‑register]*  \n\nThus, the inertial navigation component (C‑17) used by Project Phoenix is supplied by **Alpha Precision Systems**, the relationship is governed by contract **C‑2048**, and the risk associated with that supplier is **R‑17**.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q11",
+      "question": "Who owns the risk attached to the contract that governs the supplier of Project Phoenix's inertial navigation module, and what is that risk's exposure value?",
+      "hops": 5,
+      "difficulty": "hard",
+      "relevantDocs": [
+        "01-project-portfolio",
+        "02-component-register",
+        "03-supplier-directory",
+        "04-contract-register",
+        "05-risk-register"
+      ],
+      "basic": {
+        "question_id": "Q11",
+        "question": "Who owns the risk attached to the contract that governs the supplier of Project Phoenix's inertial navigation module, and what is that risk's exposure value?",
+        "pipeline": "basic",
+        "hops": 5,
+        "difficulty": "hard",
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "mrr": 1.0,
+        "context_coverage": 0.6667,
+        "answer_correctness": 0.6667,
+        "latency_ms": 12104.29,
+        "retrieval_ms": 27.53,
+        "generation_ms": 12076.62,
+        "context_chars": 3454,
+        "retrieved_docs": [
+          "05-risk-register",
+          "01-project-portfolio",
+          "04-contract-register"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "03-supplier-directory",
+          "04-contract-register",
+          "05-risk-register"
+        ],
+        "missed_keypoints": [
+          "R-17"
+        ],
+        "answer": "**Risk owner:** Yuki Tanaka  \n**Risk exposure value:** EUR 14.8 million  \n\n**Chain of relationships**\n\n1. **Project Phoenix** uses component **C‑17** as its inertial navigation element【01-project-portfolio::c002】.  \n2. The supplier of C‑17 is governed by a contract that includes an exclusivity clause.  \n3. The **risk register entry** for that contract lists a supply‑chain risk with exposure EUR 14.8 million and assigns ownership to **Yuki Tanaka**【05-risk-register::c002】.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q11",
+        "question": "Who owns the risk attached to the contract that governs the supplier of Project Phoenix's inertial navigation module, and what is that risk's exposure value?",
+        "pipeline": "semantic",
+        "hops": 5,
+        "difficulty": "hard",
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692,
+        "mrr": 1.0,
+        "context_coverage": 0.6667,
+        "answer_correctness": 0.6667,
+        "latency_ms": 25959.21,
+        "retrieval_ms": 118.31,
+        "generation_ms": 25836.63,
+        "context_chars": 9337,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "02-component-register",
+          "04-contract-register",
+          "01-project-portfolio",
+          "07-employee-directory",
+          "12-programme-status-phoenix",
+          "06-incident-log",
+          "05-risk-register"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "03-supplier-directory",
+          "04-contract-register",
+          "05-risk-register"
+        ],
+        "missed_keypoints": [
+          "14.8"
+        ],
+        "answer": "**Risk ownership chain**\n\n1. **Project Phoenix** uses component **C‑17** as its inertial‑navigation module.  \n   – Source: [01‑project‑portfolio] (Project Phoenix uses C‑17)【01-project-portfolio】  \n2. Component **C‑17** is **supplied by** **Alpha Precision Systems**.  \n   – Source: [02‑component‑register] (C‑17 supplied_by Alpha Precision Systems)【02-component-register】  \n3. **Alpha Precision Systems** is **governed by** contract **C‑2048**.  \n   – Source: [03‑supplier‑directory] (Alpha Precision governed by C‑2048)【03-supplier-directory】  \n4. Contract **C‑2048** has risk **R‑17**.  \n   – Source: [04‑contract‑register] (C‑2048 has_risk R‑17)【04-contract-register】  \n5. Risk **R‑17** is **owned by** **Yuki Tanaka**.  \n   – Source: [05‑risk‑register] (Yuki Tanaka owns_risk R‑17)【05-risk-register】\n\n**Answer**\n\nThe risk attached to the contract that governs the supplier of Project Phoenix’s inertial navigation module is **R‑17**, and it is owned by **Yuki Tanaka**. The exposure value for risk R‑17 is **not provided in the supplied context**.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q12",
+      "question": "Which risks reach Project Titan through its supply chain?",
+      "hops": 4,
+      "difficulty": "hard",
+      "relevantDocs": [
+        "01-project-portfolio",
+        "02-component-register",
+        "03-supplier-directory",
+        "04-contract-register"
+      ],
+      "basic": {
+        "question_id": "Q12",
+        "question": "Which risks reach Project Titan through its supply chain?",
+        "pipeline": "basic",
+        "hops": 4,
+        "difficulty": "hard",
+        "precision": 0.25,
+        "recall": 0.25,
+        "f1": 0.25,
+        "mrr": 0.5,
+        "context_coverage": 1.0,
+        "answer_correctness": 0.0,
+        "latency_ms": 15235.12,
+        "retrieval_ms": 15.04,
+        "generation_ms": 15220.02,
+        "context_chars": 3451,
+        "retrieved_docs": [
+          "05-risk-register",
+          "01-project-portfolio",
+          "10-board-minutes-q2",
+          "07-employee-directory"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "03-supplier-directory",
+          "04-contract-register"
+        ],
+        "missed_keypoints": [
+          "R-31",
+          "R-08",
+          "R-24"
+        ],
+        "answer": "The context does not provide a specific risk identifier or an explicit statement that the supply‑chain risk described in the risk register is linked to Project Titan. Therefore I cannot list a risk that reaches Project Titan through its supply chain. The missing information is the risk ID (or name) and the explicit connection to Project Titan.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q12",
+        "question": "Which risks reach Project Titan through its supply chain?",
+        "pipeline": "semantic",
+        "hops": 4,
+        "difficulty": "hard",
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 22822.46,
+        "retrieval_ms": 34.77,
+        "generation_ms": 22784.79,
+        "context_chars": 8414,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "07-employee-directory",
+          "05-risk-register",
+          "02-component-register",
+          "04-contract-register",
+          "01-project-portfolio",
+          "12-programme-status-phoenix",
+          "06-incident-log"
+        ],
+        "relevant_docs": [
+          "01-project-portfolio",
+          "02-component-register",
+          "03-supplier-directory",
+          "04-contract-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Risks that reach Project Titan through its supply‑chain links**\n\n| Risk | Supply‑chain chain that brings the risk to Project Titan |\n|------|--------------------------------------------------------|\n| **R‑08** | Project Titan **uses** component C‑31 → C‑31 is **supplied by** Cygnus Aerospace → the supplier relationship is **governed by** contract C‑4501 → contract C‑4501 **has risk** R‑08.  [01‑project‑portfolio] [02‑component‑register] [03‑supplier‑directory] [04‑contract‑register] |\n| **R‑31** | Project Titan **uses** component C‑31 → C‑31 is **supplied by** Cygnus Aerospace → the supplier relationship is **governed by** contract C‑4501 → contract C‑4501 **has risk** R‑31.  [01‑project‑portfolio] [02‑component‑register] [03‑supplier‑directory] [04‑contract‑register] |\n| **R‑24** | Project Titan **uses** component C‑22 → C‑22 is **supplied by** Borealis Components → the supplier relationship is **governed by** contract C‑3120 → contract C‑3120 **has risk** R‑24.  [01‑project‑portfolio] [02‑component‑register] [03‑supplier‑directory] [04‑contract‑register] |\n\nThese are the only risks that are linked to Project Titan via the documented supply‑chain relationships in the provided context.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q13",
+      "question": "Which projects are exposed to the supplier involved in incident INC-1042?",
+      "hops": 4,
+      "difficulty": "hard",
+      "relevantDocs": [
+        "06-incident-log",
+        "02-component-register",
+        "01-project-portfolio"
+      ],
+      "basic": {
+        "question_id": "Q13",
+        "question": "Which projects are exposed to the supplier involved in incident INC-1042?",
+        "pipeline": "basic",
+        "hops": 4,
+        "difficulty": "hard",
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 0.0,
+        "latency_ms": 15981.76,
+        "retrieval_ms": 13.08,
+        "generation_ms": 15968.64,
+        "context_chars": 3363,
+        "retrieved_docs": [
+          "06-incident-log",
+          "07-employee-directory",
+          "01-project-portfolio"
+        ],
+        "relevant_docs": [
+          "06-incident-log",
+          "02-component-register",
+          "01-project-portfolio"
+        ],
+        "missed_keypoints": [
+          "Alpha Precision Systems",
+          "Project Phoenix",
+          "Project Vega"
+        ],
+        "answer": "The context does not provide the supplier that supplied component **C‑17** (the component affected by incident INC‑1042). Without knowing that supplier, we cannot determine which projects are exposed to it. The missing information is the supplier‑to‑component mapping for C‑17.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q13",
+        "question": "Which projects are exposed to the supplier involved in incident INC-1042?",
+        "pipeline": "semantic",
+        "hops": 4,
+        "difficulty": "hard",
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1": 0.5455,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 0.6667,
+        "latency_ms": 17104.01,
+        "retrieval_ms": 38.58,
+        "generation_ms": 17063.55,
+        "context_chars": 8120,
+        "retrieved_docs": [
+          "02-component-register",
+          "06-incident-log",
+          "01-project-portfolio",
+          "07-employee-directory",
+          "03-supplier-directory",
+          "04-contract-register",
+          "12-programme-status-phoenix",
+          "05-risk-register"
+        ],
+        "relevant_docs": [
+          "06-incident-log",
+          "02-component-register",
+          "01-project-portfolio"
+        ],
+        "missed_keypoints": [
+          "Project Vega"
+        ],
+        "answer": "**Projects exposed to the supplier involved in incident INC‑1042**\n\n- **Project Phoenix**\n\n**Relationship chain**\n\n1. **INC‑1042** – “Calibration drift on delivered units” – *affects* component **C‑17**【06-incident-log】.  \n2. **C‑17** – *supplied_by* **Alpha Precision Systems**【02-component-register】.  \n3. **Alpha Precision Systems** – *supplies* component **C‑17** that is *used by* **Project Phoenix**【01-project-portfolio】.  \n\nThus, the only project that is exposed to the supplier (Alpha Precision Systems) involved in incident INC‑1042 is **Project Phoenix**.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q14",
+      "question": "Which export-control risk exists in the supply chain, which supplier does it stem from, and which project does it ultimately affect?",
+      "hops": 4,
+      "difficulty": "hard",
+      "relevantDocs": [
+        "05-risk-register",
+        "04-contract-register",
+        "03-supplier-directory",
+        "02-component-register",
+        "01-project-portfolio"
+      ],
+      "basic": {
+        "question_id": "Q14",
+        "question": "Which export-control risk exists in the supply chain, which supplier does it stem from, and which project does it ultimately affect?",
+        "pipeline": "basic",
+        "hops": 4,
+        "difficulty": "hard",
+        "precision": 0.3333,
+        "recall": 0.2,
+        "f1": 0.25,
+        "mrr": 0.5,
+        "context_coverage": 0.3333,
+        "answer_correctness": 0.3333,
+        "latency_ms": 12912.32,
+        "retrieval_ms": 14.01,
+        "generation_ms": 12898.28,
+        "context_chars": 3639,
+        "retrieved_docs": [
+          "07-employee-directory",
+          "05-risk-register",
+          "10-board-minutes-q2"
+        ],
+        "relevant_docs": [
+          "05-risk-register",
+          "04-contract-register",
+          "03-supplier-directory",
+          "02-component-register",
+          "01-project-portfolio"
+        ],
+        "missed_keypoints": [
+          "Delta Microwave",
+          "Project Aurora"
+        ],
+        "answer": "**Export‑control risk in the supply chain**\n\n- **Risk:** R‑42 – an export‑control risk that is linked to a commercial instrument (contract) and is owned by Anna Kowalski.  \n  *Source: [05-risk-register::c006]*\n\n**Chain of relationships**\n\n1. **Risk R‑42** is an export‑control risk that arises from the supplier’s responsibility for export authorisations.  \n2. The risk is attached to a contract managed by Anna Kowalski (either C‑4501 or C‑5077).  \n3. The contract is governed by a commercial instrument that in turn is linked to a supplier (the supplier that provides the goods or services covered by the contract).  \n4. The supplier’s activities ultimately affect the project that the contract supports (the project that the supplier’s goods or services are intended for).\n\n**Missing information**\n\n- The specific supplier that the risk stems from is not named in the supplied context.  \n- The specific project that the supplier’s goods or services ultimately affect is also not named in the supplied context.  \n\nThus, while we can identify the export‑control risk (R‑42) and its ownership, the supplier and project details are not provided in the available documents.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q14",
+        "question": "Which export-control risk exists in the supply chain, which supplier does it stem from, and which project does it ultimately affect?",
+        "pipeline": "semantic",
+        "hops": 4,
+        "difficulty": "hard",
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692,
+        "mrr": 1.0,
+        "context_coverage": 0.6667,
+        "answer_correctness": 0.0,
+        "latency_ms": 30508.86,
+        "retrieval_ms": 116.01,
+        "generation_ms": 30389.59,
+        "context_chars": 9089,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "02-component-register",
+          "04-contract-register",
+          "05-risk-register",
+          "07-employee-directory",
+          "01-project-portfolio",
+          "12-programme-status-phoenix",
+          "06-incident-log"
+        ],
+        "relevant_docs": [
+          "05-risk-register",
+          "04-contract-register",
+          "03-supplier-directory",
+          "02-component-register",
+          "01-project-portfolio"
+        ],
+        "missed_keypoints": [
+          "R-42",
+          "Delta Microwave",
+          "Project Aurora"
+        ],
+        "answer": "The supplied context does not identify any risk that is explicitly described as an “export‑control” risk. Consequently, there is no information available to determine which supplier it would stem from or which project it would ultimately affect.",
+        "error": "",
+        "truncated": false
+      }
+    },
+    {
+      "id": "Q15",
+      "question": "Which supplier has more than one risk recorded against its governing contract, and what are those risks?",
+      "hops": 3,
+      "difficulty": "hard",
+      "relevantDocs": [
+        "03-supplier-directory",
+        "04-contract-register",
+        "05-risk-register"
+      ],
+      "basic": {
+        "question_id": "Q15",
+        "question": "Which supplier has more than one risk recorded against its governing contract, and what are those risks?",
+        "pipeline": "basic",
+        "hops": 3,
+        "difficulty": "hard",
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "mrr": 0.3333,
+        "context_coverage": 0.75,
+        "answer_correctness": 0.75,
+        "latency_ms": 12481.53,
+        "retrieval_ms": 11.15,
+        "generation_ms": 12470.34,
+        "context_chars": 3132,
+        "retrieved_docs": [
+          "02-component-register",
+          "09-procurement-policy",
+          "05-risk-register",
+          "03-supplier-directory",
+          "04-contract-register"
+        ],
+        "relevant_docs": [
+          "03-supplier-directory",
+          "04-contract-register",
+          "05-risk-register"
+        ],
+        "missed_keypoints": [
+          "Cygnus Aerospace"
+        ],
+        "answer": "The context does not provide the supplier name or the mapping between a supplier and contract C‑4501, so I cannot identify which supplier has more than one risk recorded against its governing contract. The contract register does show that contract C‑4501 has two risks (R‑31 and R‑08), but the supplier associated with that contract is not specified in the supplied material.",
+        "error": "",
+        "truncated": false
+      },
+      "semantic": {
+        "question_id": "Q15",
+        "question": "Which supplier has more than one risk recorded against its governing contract, and what are those risks?",
+        "pipeline": "semantic",
+        "hops": 3,
+        "difficulty": "hard",
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1": 0.5455,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 27034.3,
+        "retrieval_ms": 77.78,
+        "generation_ms": 26953.71,
+        "context_chars": 9774,
+        "retrieved_docs": [
+          "03-supplier-directory",
+          "07-employee-directory",
+          "02-component-register",
+          "04-contract-register",
+          "06-incident-log",
+          "01-project-portfolio",
+          "05-risk-register",
+          "12-programme-status-phoenix"
+        ],
+        "relevant_docs": [
+          "03-supplier-directory",
+          "04-contract-register",
+          "05-risk-register"
+        ],
+        "missed_keypoints": [],
+        "answer": "**Supplier with multiple risks on its governing contract**\n\n- **Supplier:** Cygnus Aerospace  \n- **Governing contract:** C‑4501  \n- **Risks recorded against that contract:** R‑08 and R‑31  \n\n**Relationship chain**\n\nCygnus Aerospace **governed_by** C‑4501 **has_risk** R‑08  \nCygnus Aerospace **governed_by** C‑4501 **has_risk** R‑31  \n\nSources: [03‑supplier‑directory] (Cygnus governed by C‑4501) and [04‑contract‑register] (C‑4501 has risks R‑08 and R‑31).",
+        "error": "",
+        "truncated": false
+      }
+    }
+  ],
+  "summary": {
+    "basic": {
+      "precision": 0.5344,
+      "recall": 0.73,
+      "f1": 0.5578,
+      "mrr": 0.8222,
+      "context_coverage": 0.8056,
+      "answer_correctness": 0.6389,
+      "latency_ms": 9806.0647,
+      "retrieval_ms": 14.8147,
+      "generation_ms": 9791.1847,
+      "context_chars": 3386.7333,
+      "questions": 15,
+      "errored": 0,
+      "excluded": 0
+    },
+    "semantic": {
+      "precision": 0.3241,
+      "recall": 1.0,
+      "f1": 0.46,
+      "mrr": 0.8167,
+      "context_coverage": 0.9556,
+      "answer_correctness": 0.8889,
+      "latency_ms": 19461.8633,
+      "retrieval_ms": 47.972,
+      "generation_ms": 19411.542,
+      "context_chars": 7665.7333,
+      "questions": 15,
+      "errored": 0,
+      "excluded": 0
+    }
+  },
+  "byDifficulty": {
+    "basic": {
+      "easy": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5667,
+        "mrr": 0.8,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 6348.116,
+        "retrieval_ms": 13.578,
+        "generation_ms": 6334.468,
+        "context_chars": 3342.6,
+        "questions": 5,
+        "errored": 0,
+        "excluded": 0
+      },
+      "hard": {
+        "precision": 0.6452,
+        "recall": 0.4929,
+        "f1": 0.5238,
+        "mrr": 0.7619,
+        "context_coverage": 0.6548,
+        "answer_correctness": 0.369,
+        "latency_ms": 12663.7671,
+        "retrieval_ms": 13.5414,
+        "generation_ms": 12650.1686,
+        "context_chars": 3384.4286,
+        "questions": 7,
+        "errored": 0,
+        "excluded": 0
+      },
+      "medium": {
+        "precision": 0.5,
+        "recall": 0.8333,
+        "f1": 0.6222,
+        "mrr": 1.0,
+        "context_coverage": 0.8333,
+        "answer_correctness": 0.6667,
+        "latency_ms": 8901.34,
+        "retrieval_ms": 19.8467,
+        "generation_ms": 8881.4167,
+        "context_chars": 3465.6667,
+        "questions": 3,
+        "errored": 0,
+        "excluded": 0
+      }
+    },
+    "semantic": {
+      "easy": {
+        "precision": 0.1222,
+        "recall": 1.0,
+        "f1": 0.2178,
+        "mrr": 0.45,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 11116.612,
+        "retrieval_ms": 21.59,
+        "generation_ms": 11094.332,
+        "context_chars": 5467.4,
+        "questions": 5,
+        "errored": 0,
+        "excluded": 0
+      },
+      "hard": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6587,
+        "mrr": 1.0,
+        "context_coverage": 0.9048,
+        "answer_correctness": 0.7619,
+        "latency_ms": 24380.1971,
+        "retrieval_ms": 74.35,
+        "generation_ms": 24301.6786,
+        "context_chars": 8934.1429,
+        "questions": 7,
+        "errored": 0,
+        "excluded": 0
+      },
+      "medium": {
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 21894.5033,
+        "retrieval_ms": 30.3933,
+        "generation_ms": 21863.24,
+        "context_chars": 8370.0,
+        "questions": 3,
+        "errored": 0,
+        "excluded": 0
+      }
+    }
+  },
+  "byHops": {
+    "basic": {
+      "1": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5667,
+        "mrr": 0.8,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 6348.116,
+        "retrieval_ms": 13.578,
+        "generation_ms": 6334.468,
+        "context_chars": 3342.6,
+        "questions": 5,
+        "errored": 0,
+        "excluded": 0
+      },
+      "2": {
+        "precision": 0.5,
+        "recall": 0.8333,
+        "f1": 0.6222,
+        "mrr": 1.0,
+        "context_coverage": 0.8333,
+        "answer_correctness": 0.6667,
+        "latency_ms": 8901.34,
+        "retrieval_ms": 19.8467,
+        "generation_ms": 8881.4167,
+        "context_chars": 3465.6667,
+        "questions": 3,
+        "errored": 0,
+        "excluded": 0
+      },
+      "3": {
+        "precision": 0.8,
+        "recall": 0.6666,
+        "f1": 0.625,
+        "mrr": 0.6666,
+        "context_coverage": 0.5416,
+        "answer_correctness": 0.5416,
+        "latency_ms": 10128.965,
+        "retrieval_ms": 12.425,
+        "generation_ms": 10116.495,
+        "context_chars": 3254.5,
+        "questions": 2,
+        "errored": 0,
+        "excluded": 0
+      },
+      "4": {
+        "precision": 0.4792,
+        "recall": 0.3792,
+        "f1": 0.4167,
+        "mrr": 0.75,
+        "context_coverage": 0.7083,
+        "answer_correctness": 0.2083,
+        "latency_ms": 14071.0375,
+        "retrieval_ms": 10.6025,
+        "generation_ms": 14060.3925,
+        "context_chars": 3432.0,
+        "questions": 4,
+        "errored": 0,
+        "excluded": 0
+      },
+      "5": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "mrr": 1.0,
+        "context_coverage": 0.6667,
+        "answer_correctness": 0.6667,
+        "latency_ms": 12104.29,
+        "retrieval_ms": 27.53,
+        "generation_ms": 12076.62,
+        "context_chars": 3454.0,
+        "questions": 1,
+        "errored": 0,
+        "excluded": 0
+      }
+    },
+    "semantic": {
+      "1": {
+        "precision": 0.1222,
+        "recall": 1.0,
+        "f1": 0.2178,
+        "mrr": 0.45,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 11116.612,
+        "retrieval_ms": 21.59,
+        "generation_ms": 11094.332,
+        "context_chars": 5467.4,
+        "questions": 5,
+        "errored": 0,
+        "excluded": 0
+      },
+      "2": {
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 21894.5033,
+        "retrieval_ms": 30.3933,
+        "generation_ms": 21863.24,
+        "context_chars": 8370.0,
+        "questions": 3,
+        "errored": 0,
+        "excluded": 0
+      },
+      "3": {
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1": 0.5455,
+        "mrr": 1.0,
+        "context_coverage": 1.0,
+        "answer_correctness": 1.0,
+        "latency_ms": 25050.455,
+        "retrieval_ms": 72.16,
+        "generation_ms": 24975.03,
+        "context_chars": 9417.0,
+        "questions": 2,
+        "errored": 0,
+        "excluded": 0
+      },
+      "4": {
+        "precision": 0.5312,
+        "recall": 1.0,
+        "f1": 0.6876,
+        "mrr": 1.0,
+        "context_coverage": 0.9167,
+        "answer_correctness": 0.6667,
+        "latency_ms": 23650.315,
+        "retrieval_ms": 64.455,
+        "generation_ms": 23581.265,
+        "context_chars": 8592.0,
+        "questions": 4,
+        "errored": 0,
+        "excluded": 0
+      },
+      "5": {
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692,
+        "mrr": 1.0,
+        "context_coverage": 0.6667,
+        "answer_correctness": 0.6667,
+        "latency_ms": 25959.21,
+        "retrieval_ms": 118.31,
+        "generation_ms": 25836.63,
+        "context_chars": 9337.0,
+        "questions": 1,
+        "errored": 0,
+        "excluded": 0
+      }
+    }
+  },
+  "meta": {
+    "questionCount": 15,
+    "comparedQuestionIds": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15"
+    ],
+    "excluded": [],
+    "cancelled": false,
+    "stopped": "",
+    "reused": [],
+    "wallClockMs": 439075.42,
+    "errors": [],
+    "run": {
+      "startedAt": "2026-12-02T10:06:19+00:00",
+      "appVersion": "1.1.0",
+      "engineBuiltAt": 1796205944.7493083,
+      "llmModel": "openai/gpt-oss-20b",
+      "extractionModel": "openai/gpt-oss-120b",
+      "embeddingModel": "local:BAAI/bge-small-en-v1.5",
+      "temperature": 0.0,
+      "maxTokens": 2000,
+      "chunkSize": 700,
+      "chunkOverlap": 120,
+      "topK": 5,
+      "graphMaxHops": 5,
+      "graphMaxSeeds": 6,
+      "entityLinkThreshold": 0.45,
+      "corpus": {
+        "documents": 12,
+        "characters": 36752,
+        "sha256": "52894d0db82710fb58461f588bf6b250f72220444fcdd665b048cf50274cf268"
+      },
+      "extractionMethods": [
+        "llm"
+      ],
+      "graph": {
+        "entities": 40,
+        "relationships": 48
+      },
+      "warnings": []
+    },
+    "warnings": [],
+    "retryOf": null
+  }
+}
