@@ -23,6 +23,7 @@ from ..config import settings
 from ..dataset.corpus import Document, load_corpus
 from ..embeddings import EmbeddingClient, get_embedder
 from ..llm import LLMClient, get_llm
+from ..prompting import ANSWER_SYSTEM_PROMPT, answer_messages  # noqa: F401
 
 try:  # FAISS is the default index; numpy is a functional fallback.
     import faiss  # type: ignore
@@ -68,6 +69,26 @@ class BasicRagResult:
 _PARAGRAPH_SPLIT = re.compile(r"\n\s*\n")
 
 
+def _trailing_words(text: str, limit: int) -> str:
+    """The longest run of whole words ending ``text`` within ``limit`` characters.
+
+    Words are separated by whitespace. A word is never cut: when even the last one
+    is longer than ``limit``, the result is empty.
+    """
+    if limit <= 0:
+        return ""
+    if len(text) <= limit:
+        return text
+    start = len(text) - limit
+    if not (text[start - 1].isspace() or text[start].isspace()):
+        # The window opens inside a word: move to the next gap.
+        gap = re.compile(r"\s").search(text, start)
+        if gap is None:
+            return ""
+        start = gap.start()
+    return text[start:].strip()
+
+
 def chunk_document(doc: Document, size: int, overlap: int) -> List[Chunk]:
     """Split a document into overlapping, paragraph-aligned windows."""
     paragraphs = [p for p in _PARAGRAPH_SPLIT.split(doc.text) if p.strip()]
@@ -110,11 +131,12 @@ def chunk_document(doc: Document, size: int, overlap: int) -> List[Chunk]:
             current_len = 0
             for sentence in sentences:
                 if current_len + len(sentence) > size and current:
-                    buffer = ["  ".join(current)]
+                    window = " ".join(current)
+                    buffer = [window]
                     buffer_len = current_len
                     flush()
-                    # Carry the tail of the window forward as overlap.
-                    carry = " ".join(current)[-overlap:] if overlap else ""
+                    # Carry the last whole words of the window forward as overlap.
+                    carry = _trailing_words(window, overlap)
                     current = [carry, sentence] if carry else [sentence]
                     current_len = len(carry) + len(sentence)
                 else:
@@ -166,15 +188,6 @@ class VectorIndex:
 
 
 # ----------------------------------------------------------------------
-ANSWER_SYSTEM_PROMPT = (
-    "You are an enterprise knowledge assistant for Helios Aerospace. "
-    "Answer strictly from the supplied context. "
-    "If the context does not contain enough information to answer fully, say "
-    "exactly which part is missing. Never invent identifiers, names or figures. "
-    "Cite the source document ids you relied on in square brackets."
-)
-
-
 class BasicRagPipeline:
     """Classic dense-retrieval RAG."""
 
@@ -193,7 +206,7 @@ class BasicRagPipeline:
 
     # ------------------------------------------------------------------
     def build(self, documents: Optional[List[Document]] = None) -> Dict[str, Any]:
-        documents = documents or load_corpus()
+        documents = load_corpus() if documents is None else documents
         started = time.perf_counter()
 
         self.chunks = []
@@ -201,6 +214,9 @@ class BasicRagPipeline:
             self.chunks.extend(
                 chunk_document(doc, settings.chunk_size, settings.chunk_overlap)
             )
+
+        if not self.chunks:
+            raise RuntimeError("The corpus produced no text chunks to index.")
 
         vectors = self.embedder.embed([c.text for c in self.chunks])
         self.index = VectorIndex(vectors)
@@ -267,17 +283,7 @@ class BasicRagPipeline:
 
         context = self.build_context(chunks)
 
-        prompt = (
-            f"Context:\n\n{context}\n\n"
-            f"Question: {question}\n\n"
-            "Answer using only the context above."
-        )
-        answer_text, meta = self.llm.chat(
-            [
-                {"role": "system", "content": ANSWER_SYSTEM_PROMPT},
-                {"role": "user", "content": prompt},
-            ]
-        )
+        answer_text, meta = self.llm.chat(answer_messages(context, question))
 
         total_ms = (time.perf_counter() - total_started) * 1000
         return BasicRagResult(
@@ -296,6 +302,7 @@ class BasicRagPipeline:
                 "top_k": top_k or settings.top_k,
                 "index_backend": self.index.backend if self.index else None,
                 "llm_model": meta.get("model"),
+                "finish_reason": meta.get("finish_reason"),
                 "prompt_tokens": meta.get("prompt_tokens"),
                 "completion_tokens": meta.get("completion_tokens"),
             },

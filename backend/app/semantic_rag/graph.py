@@ -1,11 +1,12 @@
 """Knowledge graph construction and traversal.
 
-Built with Semantica's own KG layer:
+Uses parts of Semantica's KG layer:
 
-* ``semantica.kg.GraphBuilder``  — merges per-document extractions into one graph
-  (entity resolution + conflict detection),
-* ``semantica.kg.KnowledgeGraph`` — the framework's canonical graph dataclass,
-* ``semantica.kg.PathFinder``     — multi-hop path search used to justify answers.
+* ``semantica.kg.GraphBuilder``  — assembles the merged entities and edges (its
+  entity merging and conflict resolution are switched off; merging happens here),
+* ``semantica.kg.KnowledgeGraph`` — the framework's graph dataclass, kept for
+  inspection (retrieval does not read it),
+* ``semantica.kg.PathFinder``     — shortest-path search between entities.
 
 A NetworkX view is maintained alongside because ``PathFinder`` operates on
 NetworkX-like graphs.
@@ -101,9 +102,8 @@ class SemanticGraph:
             if edge.source in merged_entities and edge.target in merged_entities
         }
 
-        # Hand the merged payload to Semantica's GraphBuilder. It performs
-        # entity resolution and conflict detection and returns the canonical
-        # graph structure.
+        # Hand the merged payload to Semantica's GraphBuilder, which returns the
+        # graph structure. Merging is already done, so its own is switched off.
         builder = GraphBuilder(merge_entities=False, resolve_conflicts=False)
         built = builder.build(
             {
@@ -185,6 +185,10 @@ class SemanticGraph:
             "relation_types": self.relation_counts(),
             "documents": len(extractions),
             "extraction_methods": sorted({e.method for e in extractions}),
+            "fallback_documents": [
+                e.doc_id for e in extractions if e.method.startswith("fallback")
+            ],
+            "fallback_error": next((e.error for e in extractions if e.error), ""),
             "rejected_facts": sum(len(e.rejected) for e in extractions),
             "rejected_examples": [r for e in extractions for r in e.rejected][:8],
             "build_ms": round((time.perf_counter() - started) * 1000, 2),
