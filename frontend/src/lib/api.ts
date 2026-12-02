@@ -1,7 +1,7 @@
 import type {
   AppConfig,
+  BenchmarkJob,
   BenchmarkQuestion,
-  BenchmarkResponse,
   CompareResponse,
   DatasetDocument,
   EngineStatus,
@@ -10,51 +10,102 @@ import type {
 
 const BASE = import.meta.env.VITE_API_BASE ?? ''
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...init,
-  })
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    /** HTTP status, or 0 when no response arrived. */
+    readonly status: number,
+  ) {
+    super(message)
+    this.name = 'ApiError'
+  }
+}
 
-  if (!response.ok) {
-    let detail = `${response.status} ${response.statusText}`
-    try {
-      const body = await response.json()
-      if (body?.detail) detail = typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail)
-    } catch {
-      /* response had no JSON body */
-    }
-    throw new Error(detail)
+/** A readable sentence from FastAPI's ``detail``, which may be a list. */
+export function describeDetail(detail: unknown): string {
+  if (typeof detail === 'string') return detail
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => {
+        const { loc, msg } = (item ?? {}) as { loc?: unknown[]; msg?: string }
+        const field = loc?.filter((part) => part !== 'body').join('.')
+        return msg ? (field ? `${field}: ${msg}` : msg) : JSON.stringify(item)
+      })
+      .join('; ')
+  }
+  return JSON.stringify(detail)
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch(`${BASE}${path}`, {
+      headers: { 'Content-Type': 'application/json' },
+      ...init,
+    })
+  } catch {
+    throw new ApiError('Cannot reach the backend. Check that it is running.', 0)
   }
 
-  return response.json() as Promise<T>
+  if (!response.ok) {
+    let detail = ''
+    try {
+      const body = await response.json()
+      if (body?.detail) detail = describeDetail(body.detail)
+    } catch {
+      /* no JSON body: a proxy answered for a backend that is not there */
+    }
+    throw new ApiError(
+      detail ||
+        `Request failed (${response.status} ${response.statusText}). Check that the backend is running.`,
+      response.status,
+    )
+  }
+
+  try {
+    return (await response.json()) as T
+  } catch {
+    throw new ApiError(`The reply from ${path} was not JSON.`, response.status)
+  }
 }
+
+const post = (body?: unknown): RequestInit => ({
+  method: 'POST',
+  ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+})
+
+const id = (value: string) => encodeURIComponent(value)
 
 export const api = {
   status: () => request<EngineStatus>('/api/status'),
   config: () => request<AppConfig>('/api/config'),
-  build: () => request<EngineStatus>('/api/build', { method: 'POST' }),
+  /** ``force`` rebuilds an engine that is already ready. */
+  build: (force = false) => request<EngineStatus>('/api/build', post({ force })),
 
   dataset: () =>
     request<{ count: number; documents: DatasetDocument[] }>('/api/dataset'),
 
   document: (docId: string) =>
-    request<{ docId: string; title: string; text: string }>(`/api/dataset/${docId}`),
+    request<{ docId: string; title: string; text: string }>(`/api/dataset/${id(docId)}`),
 
   questions: () =>
     request<{ count: number; questions: BenchmarkQuestion[] }>('/api/benchmark/questions'),
 
   compare: (question: string) =>
-    request<CompareResponse>('/api/compare', {
-      method: 'POST',
-      body: JSON.stringify({ question }),
-    }),
+    request<CompareResponse>('/api/compare', post({ question })),
 
   graph: () => request<GraphPayload>('/api/graph'),
 
-  runBenchmark: (questionIds?: string[]) =>
-    request<BenchmarkResponse>('/api/benchmark/run', {
-      method: 'POST',
-      body: JSON.stringify({ questionIds: questionIds ?? null }),
-    }),
+  jobs: () => request<{ jobs: BenchmarkJob[] }>('/api/benchmark/jobs'),
+  job: (jobId: string) => request<BenchmarkJob>(`/api/benchmark/jobs/${id(jobId)}`),
+  /** Omitting the ids runs every question. */
+  startBenchmark: (questionIds?: string[]) =>
+    request<BenchmarkJob>(
+      '/api/benchmark/jobs',
+      post({ questionIds: questionIds ?? null }),
+    ),
+  cancelBenchmark: (jobId: string) =>
+    request<BenchmarkJob>(`/api/benchmark/jobs/${id(jobId)}/cancel`, post()),
+  retryBenchmark: (jobId: string) =>
+    request<BenchmarkJob>(`/api/benchmark/jobs/${id(jobId)}/retry`, post()),
 }
