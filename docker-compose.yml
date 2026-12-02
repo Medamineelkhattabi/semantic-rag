@@ -5,7 +5,8 @@ services:
       dockerfile: Dockerfile
     container_name: ragl-backend
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       # Container-local paths override any host values from .env.
       DOCUMENTS_DIR: /app/data/documents
@@ -14,8 +15,13 @@ services:
       # Persist the extracted knowledge graph + embedding cache across restarts,
       # so the LLM extraction pass only runs once.
       - rag-cache:/app/cache
+    extra_hosts:
+      # Lets LLM_BASE_URL=http://host.docker.internal:11434/v1 reach a model
+      # server on the host, on Linux as well as Docker Desktop.
+      - "host.docker.internal:host-gateway"
     ports:
-      - "8000:8000"
+      # This machine only: the API has no authentication.
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     restart: unless-stopped
 
   frontend:
@@ -26,7 +32,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "5173:80"
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
     restart: unless-stopped
 
 volumes:
