@@ -2,28 +2,88 @@
 
 from __future__ import annotations
 
+import logging
+import sys
 from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field, field_validator
 
 from .config import settings
-from .dataset.benchmark import BENCHMARK
-from .dataset.corpus import load_corpus
-from .llm import get_llm
-from .service import engine
+from .dataset.benchmark import BENCHMARK, SelectionError
+from .dataset.corpus import CorpusError, load_corpus
+from .embeddings import reset_embedder
+from .jobs import BenchmarkJobs, JobConflict, JobNotFound
+from .llm import get_llm, reset_llm
+from .service import ComparisonFailed, EngineNotReady, describe_error, engine
+from .version import APP_VERSION
+
+
+def _configure_logging() -> None:
+    """Show this application's messages next to the server's."""
+    log = logging.getLogger("rag_lab")
+    if log.handlers:
+        return
+    handler = logging.StreamHandler()
+    handler.setFormatter(
+        logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    )
+    log.addHandler(handler)
+    log.setLevel(logging.INFO)
+
+
+def _tolerant_console() -> None:
+    """Never fail because a Windows console code page lacks a character."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(errors="backslashreplace")
+
+
+_tolerant_console()
+_configure_logging()
+
+# The lambda reads the module attribute, so tests can substitute the engine.
+jobs = BenchmarkJobs(lambda: engine)
 
 
 class CompareRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=1000)
 
+    @field_validator("question", mode="before")
+    @classmethod
+    def _trim(cls, value: Any) -> Any:
+        # Length limits apply to the text, not to surrounding blank space.
+        return value.strip() if isinstance(value, str) else value
+
 
 class BenchmarkRequest(BaseModel):
     question_ids: Optional[List[str]] = Field(default=None, alias="questionIds")
 
-    model_config = {"populate_by_name": True}
+    # Unknown fields are refused: silently ignoring a misspelt "questionIds"
+    # would run the whole benchmark.
+    model_config = {"populate_by_name": True, "extra": "forbid"}
+
+
+class BuildRequest(BaseModel):
+    #: Rebuild even though the engine is ready.
+    force: bool = False
+
+    model_config = {"extra": "forbid"}
+
+
+def no_query_parameters(request: Request) -> None:
+    # These routes take no query parameters. Ignoring a selection sent that way
+    # would run the whole benchmark.
+    if request.query_params:
+        raise HTTPException(
+            status_code=422,
+            detail="Query parameters are not accepted: "
+            "send 'questionIds' in the JSON body.",
+        )
 
 
 @asynccontextmanager
@@ -31,18 +91,21 @@ async def lifespan(app: FastAPI):
     # Warm the pipelines in the background so the first request is fast.
     engine.start_build()
     yield
+    jobs.cancel_all()
+    reset_llm()
+    reset_embedder()
 
 
 app = FastAPI(
     title="RAG Intelligence Lab",
     description="Side-by-side comparison of Basic RAG and Semantic (graph) RAG.",
-    version="1.0.0",
+    version=APP_VERSION,
     lifespan=lifespan,
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in settings.cors_origins.split(",")] if settings.cors_origins != "*" else ["*"],
+    allow_origins=settings.cors_origin_list,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -50,10 +113,55 @@ app.add_middleware(
 
 
 # ----------------------------------------------------------------------
+# Errors: one place decides which status each failure maps to.
+# ----------------------------------------------------------------------
+def _error(status_code: int, detail: str) -> JSONResponse:
+    return JSONResponse(status_code=status_code, content={"detail": detail})
+
+
+@app.exception_handler(SelectionError)
+def _bad_selection(_: Request, exc: SelectionError) -> JSONResponse:
+    return _error(422, str(exc))
+
+
+@app.exception_handler(JobNotFound)
+def _unknown_job(_: Request, exc: JobNotFound) -> JSONResponse:
+    return _error(404, str(exc))
+
+
+@app.exception_handler(JobConflict)
+def _conflict(_: Request, exc: JobConflict) -> JSONResponse:
+    return _error(409, str(exc))
+
+
+@app.exception_handler(EngineNotReady)
+def _not_ready(_: Request, exc: EngineNotReady) -> JSONResponse:
+    return _error(503, str(exc))
+
+
+@app.exception_handler(ComparisonFailed)
+def _no_answer(_: Request, exc: ComparisonFailed) -> JSONResponse:
+    return _error(503, str(exc))
+
+
+@app.exception_handler(CorpusError)
+def _bad_corpus(_: Request, exc: CorpusError) -> JSONResponse:
+    return _error(503, str(exc))
+
+
+@app.exception_handler(Exception)
+def _unexpected(_: Request, exc: Exception) -> JSONResponse:
+    logging.getLogger("rag_lab.api").error("Unhandled error", exc_info=exc)
+    return _error(500, describe_error(exc))
+
+
+# ----------------------------------------------------------------------
 @app.get("/api/health")
 def health() -> Dict[str, Any]:
+    """Whether this service is up, and whether the model gateway answers."""
     return {
         "status": "ok",
+        "version": APP_VERSION,
         "engine": engine.state,
         "llm": get_llm().health(),
     }
@@ -65,8 +173,15 @@ def status() -> Dict[str, Any]:
 
 
 @app.post("/api/build")
-def build() -> Dict[str, Any]:
-    engine.start_build()
+def build(request: Optional[BuildRequest] = None) -> Dict[str, Any]:
+    """Start a build. ``{"force": true}`` rebuilds a ready engine."""
+    force = bool(request and request.force)
+    if force:
+        # A rebuild would change the pipelines under a running benchmark's feet.
+        with jobs.exclusive():
+            engine.start_build(force=True)
+    else:
+        engine.start_build()
     return engine.status()
 
 
@@ -79,11 +194,12 @@ def config() -> Dict[str, Any]:
         "embeddingModel": settings.active_embedding_model,
         "embeddingProvider": settings.embedding_provider,
         "temperature": settings.llm_temperature,
+        "maxTokens": settings.llm_max_tokens,
         "chunkSize": settings.chunk_size,
         "chunkOverlap": settings.chunk_overlap,
         "topK": settings.top_k,
         "graphMaxHops": settings.graph_max_hops,
-        "baseUrl": settings.llm_base_url,
+        "baseUrl": settings.public_llm_base_url,
     }
 
 
@@ -140,28 +256,50 @@ def benchmark_questions() -> Dict[str, Any]:
 
 @app.post("/api/compare")
 def compare(request: CompareRequest) -> Dict[str, Any]:
-    try:
-        return engine.compare(request.question.strip())
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {exc}") from exc
+    return engine.compare(request.question)
 
 
 @app.get("/api/graph")
 def graph() -> Dict[str, Any]:
-    try:
-        engine.ensure_ready()
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    engine.ensure_ready()
     return engine.semantic.graph.to_payload()
 
 
-@app.post("/api/benchmark/run")
+# ----------------------------------------------------------------------
+# Benchmark
+# ----------------------------------------------------------------------
+@app.post("/api/benchmark/run", dependencies=[Depends(no_query_parameters)])
 def run_benchmark(request: Optional[BenchmarkRequest] = None) -> Dict[str, Any]:
-    try:
+    """Run a benchmark and answer when it is finished."""
+    with jobs.exclusive():
         return engine.run_benchmark(request.question_ids if request else None)
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {exc}") from exc
+
+
+@app.post(
+    "/api/benchmark/jobs", status_code=202,
+    dependencies=[Depends(no_query_parameters)],
+)
+def start_job(request: Optional[BenchmarkRequest] = None) -> Dict[str, Any]:
+    """Start a benchmark in the background."""
+    return jobs.start(request.question_ids if request else None).snapshot()
+
+
+@app.get("/api/benchmark/jobs")
+def list_jobs() -> Dict[str, Any]:
+    return {"jobs": [job.summary() for job in jobs.list()]}
+
+
+@app.get("/api/benchmark/jobs/{job_id}")
+def job_status(job_id: str) -> Dict[str, Any]:
+    return jobs.get(job_id).snapshot()
+
+
+@app.post("/api/benchmark/jobs/{job_id}/cancel")
+def cancel_job(job_id: str) -> Dict[str, Any]:
+    return jobs.cancel(job_id).summary()
+
+
+@app.post("/api/benchmark/jobs/{job_id}/retry", status_code=202)
+def retry_job(job_id: str) -> Dict[str, Any]:
+    """Run the failed runs of a finished benchmark again."""
+    return jobs.retry(job_id).snapshot()

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import threading
 import time
 from pathlib import Path
@@ -34,7 +35,7 @@ from .llm import RETRYABLE_STATUS
 
 
 class EmbeddingError(RuntimeError):
-    pass
+    """Embeddings could not be produced."""
 
 
 # ----------------------------------------------------------------------
@@ -99,6 +100,7 @@ class BaseEmbeddingClient:
         for start in range(0, len(pending), batch_size):
             batch = [texts[i] for i in pending[start : start + batch_size]]
             vectors = self._fetch(batch)
+            _check_vectors(vectors, len(batch))
             with self._lock:
                 for text, vector in zip(batch, vectors):
                     key = self._key(text)
@@ -106,7 +108,13 @@ class BaseEmbeddingClient:
                     self._append_cache(key, vector)
 
         with self._lock:
-            matrix = np.array([self._cache[self._key(t)] for t in texts], dtype="float32")
+            rows = [self._cache[self._key(t)] for t in texts]
+        if len({len(row) for row in rows}) > 1:
+            raise EmbeddingError(
+                "Embedding sizes differ between texts: delete the embedding cache "
+                f"({self._cache_path}) and restart the backend."
+            )
+        matrix = np.array(rows, dtype="float32")
 
         norms = np.linalg.norm(matrix, axis=1, keepdims=True)
         norms[norms == 0] = 1.0
@@ -114,6 +122,9 @@ class BaseEmbeddingClient:
 
     def embed_one(self, text: str) -> np.ndarray:
         return self.embed([text])[0]
+
+    def close(self) -> None:
+        """Release network resources. Nothing to do for in-process backends."""
 
 
 # ----------------------------------------------------------------------
@@ -141,6 +152,9 @@ class ApiEmbeddingClient(BaseEmbeddingClient):
         headers.update(settings.extra_headers)
         return headers
 
+    def close(self) -> None:
+        self._client.close()
+
     def _fetch(self, texts: List[str]) -> List[List[float]]:
         payload = {"model": self.model, "input": texts}
         data: Optional[Dict] = None
@@ -158,26 +172,37 @@ class ApiEmbeddingClient(BaseEmbeddingClient):
             except httpx.HTTPStatusError as exc:
                 status = exc.response.status_code
                 if status not in RETRYABLE_STATUS or attempt == settings.llm_max_retries:
+                    detail = settings.redact(exc.response.text)[:300]
                     raise EmbeddingError(
-                        f"Embedding endpoint returned {status}: {exc.response.text[:300]}"
+                        f"Embedding endpoint returned {status}: {detail}"
                     ) from exc
                 last_error = exc
             except httpx.HTTPError as exc:
                 if attempt == settings.llm_max_retries:
-                    raise EmbeddingError(f"Embedding endpoint unreachable: {exc}") from exc
+                    reason = settings.redact(str(exc)) or type(exc).__name__
+                    message = f"Embedding endpoint unreachable: {reason}"
+                    raise EmbeddingError(message) from exc
                 last_error = exc
+            except ValueError as exc:
+                raise EmbeddingError("Embedding endpoint reply is not JSON") from exc
 
             time.sleep(settings.llm_retry_base_delay * (2**attempt))
 
         if data is None:  # pragma: no cover - defensive
             raise EmbeddingError(f"Embedding endpoint failed after retries: {last_error}")
 
-        rows = sorted(data.get("data", []), key=lambda r: r.get("index", 0))
-        if len(rows) != len(texts):
+        try:
+            rows = sorted(data["data"], key=lambda r: r.get("index", 0))
+            vectors = [row["embedding"] for row in rows]
+        except (KeyError, TypeError, AttributeError) as exc:
             raise EmbeddingError(
-                f"Embedding count mismatch: sent {len(texts)}, received {len(rows)}"
+                "Embedding endpoint reply has no usable 'data[].embedding'"
+            ) from exc
+        if len(vectors) != len(texts):
+            raise EmbeddingError(
+                f"Embedding count mismatch: sent {len(texts)}, received {len(vectors)}"
             )
-        return [row["embedding"] for row in rows]
+        return vectors
 
 
 # ----------------------------------------------------------------------
@@ -193,24 +218,30 @@ class LocalEmbeddingClient(BaseEmbeddingClient):
         self.model = f"local:{model or settings.local_embedding_model}"
         self._model_name = model or settings.local_embedding_model
         self._embedder = None
+        self._load_lock = threading.Lock()
         super().__init__(cache_path)
 
     def _ensure_model(self):
-        if self._embedder is None:
-            try:
-                from fastembed import TextEmbedding
-            except ImportError as exc:  # pragma: no cover
-                raise EmbeddingError(
-                    "EMBEDDING_PROVIDER=local needs fastembed. "
-                    "It ships with semantica; reinstall requirements.txt."
-                ) from exc
-            try:
-                self._embedder = TextEmbedding(self._model_name)
-            except Exception as exc:
-                raise EmbeddingError(
-                    f"Could not load local embedding model {self._model_name!r}: {exc}"
-                ) from exc
-        return self._embedder
+        with self._load_lock:
+            if self._embedder is None:
+                try:
+                    from fastembed import TextEmbedding
+                except ImportError as exc:  # pragma: no cover
+                    raise EmbeddingError(
+                        "EMBEDDING_PROVIDER=local needs fastembed. "
+                        "Reinstall backend/requirements.txt."
+                    ) from exc
+                cache_dir = settings.effective_fastembed_cache_dir
+                try:
+                    self._embedder = TextEmbedding(
+                        self._model_name, cache_dir=str(cache_dir)
+                    )
+                except Exception as exc:
+                    raise EmbeddingError(
+                        f"Could not load local embedding model {self._model_name!r} "
+                        f"(downloaded on first use into {cache_dir}): {exc}"
+                    ) from exc
+            return self._embedder
 
     def _fetch(self, texts: List[str]) -> List[List[float]]:
         embedder = self._ensure_model()
@@ -238,9 +269,26 @@ def get_embedder() -> BaseEmbeddingClient:
 
 
 def reset_embedder() -> None:
-    """Drop the cached singleton (used by tests)."""
+    """Close and drop the shared client (shutdown and tests)."""
     global _embedding_client
-    _embedding_client = None
+    if _embedding_client is not None:
+        _embedding_client.close()
+        _embedding_client = None
+
+
+def _check_vectors(vectors: List[List[float]], expected: int) -> None:
+    """Reject replies that would poison the cache."""
+    if len(vectors) != expected:
+        raise EmbeddingError(
+            f"Embedding count mismatch: sent {expected}, received {len(vectors)}"
+        )
+    for vector in vectors:
+        if not isinstance(vector, list) or not vector or not all(
+            isinstance(value, (int, float)) and math.isfinite(value) for value in vector
+        ):
+            raise EmbeddingError(
+                "Embedding reply contains an empty or non-numeric vector"
+            )
 
 
 # Backwards-compatible alias: the API backend was the only one originally.

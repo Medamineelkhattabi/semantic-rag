@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
+import os
 import re
 import time
 from dataclasses import asdict, dataclass, field
@@ -23,6 +25,8 @@ from ..dataset.corpus import Document
 from .ontology import ONTOLOGY, RELATION_NAMES, RELATION_SIGNATURES
 
 PROMPT_VERSION = "v4"
+
+logger = logging.getLogger("rag_lab.extraction")
 
 
 # ----------------------------------------------------------------------
@@ -55,6 +59,8 @@ class DocumentExtraction:
     latency_ms: float
     #: Facts discarded for violating the ontology's domain/range.
     rejected: List[str] = field(default_factory=list)
+    #: Why the model could not be used, for a fallback result.
+    error: str = ""
 
 
 # ----------------------------------------------------------------------
@@ -161,6 +167,19 @@ _FALLBACK_PATTERNS: List[Tuple[re.Pattern, str, str, str]] = [
 ]
 
 
+def _is_fallback(method: Optional[str]) -> bool:
+    return str(method or "").startswith("fallback")
+
+
+def _check_shape(raw: Any) -> None:
+    """A reply without both lists is unusable, not an empty extraction."""
+    if not isinstance(raw, dict):
+        raise ValueError(f"Expected a JSON object, got {type(raw).__name__}")
+    for key in ("entities", "relationships"):
+        if not isinstance(raw.get(key), list):
+            raise ValueError(f"Reply has no '{key}' list")
+
+
 def fallback_extract(doc: Document) -> Tuple[List[ExtractedEntity], List[ExtractedRelationship]]:
     """Regex extractor used only when the LLM is unreachable, so the app boots."""
     entities: Dict[str, ExtractedEntity] = {}
@@ -221,17 +240,40 @@ class SemanticExtractor:
         if not path.exists():
             return None
         try:
-            return json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
             return None
+        return payload if isinstance(payload, dict) else None
 
     def _write_cache(self, key: str, payload: Dict[str, Any]) -> None:
+        path = self._cache_dir / f"{key}.json"
+        partial = path.with_suffix(".tmp")
         try:
-            (self._cache_dir / f"{key}.json").write_text(
-                json.dumps(payload, indent=2), encoding="utf-8"
+            # Write then rename, so an interrupted run leaves no half file.
+            partial.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            os.replace(partial, path)
+        except OSError as exc:  # pragma: no cover - cache is best effort
+            logger.warning("Could not cache the extraction %s: %s", key, exc)
+
+    def _from_cache(self, doc: Document, key: str) -> Optional[DocumentExtraction]:
+        cached = self._read_cache(key)
+        # Earlier versions also cached fallback results; ignore those.
+        if not cached or _is_fallback(cached.get("method")):
+            return None
+        try:
+            return DocumentExtraction(
+                doc_id=doc.doc_id,
+                entities=[ExtractedEntity(**e) for e in cached["entities"]],
+                relationships=[
+                    ExtractedRelationship(**r) for r in cached["relationships"]
+                ],
+                method=str(cached.get("method", "llm")) + "+cache",
+                latency_ms=0.0,
+                rejected=list(cached.get("rejected", [])),
             )
-        except OSError:  # pragma: no cover
-            pass
+        except (KeyError, TypeError):
+            logger.warning("Ignoring an unreadable extraction cache entry: %s", key)
+            return None
 
     # ------------------------------------------------------------------
     def _normalise(
@@ -330,18 +372,9 @@ class SemanticExtractor:
         key = self._cache_key(doc)
 
         if use_cache:
-            cached = self._read_cache(key)
-            if cached:
-                return DocumentExtraction(
-                    doc_id=doc.doc_id,
-                    entities=[ExtractedEntity(**e) for e in cached["entities"]],
-                    relationships=[
-                        ExtractedRelationship(**r) for r in cached["relationships"]
-                    ],
-                    method=cached.get("method", "llm") + "+cache",
-                    latency_ms=0.0,
-                    rejected=cached.get("rejected", []),
-                )
+            cached = self._from_cache(doc, key)
+            if cached is not None:
+                return cached
 
         prompt = EXTRACTION_PROMPT.format(
             ontology=ONTOLOGY.prompt_block(),
@@ -352,35 +385,51 @@ class SemanticExtractor:
 
         started = time.perf_counter()
         method = "llm"
+        error = ""
         try:
             raw = self.provider.generate_structured(
                 prompt, temperature=0.0, max_tokens=4000
             )
-            if not isinstance(raw, dict):
-                raise ValueError(f"Expected a JSON object, got {type(raw).__name__}")
+            _check_shape(raw)
             # An empty result is legitimate: some documents (e.g. a generic
             # policy) genuinely contain no ontology entities. Only a transport
             # or parse failure justifies the fallback extractor.
             entities, relationships = self._normalise(raw, doc)
+            if raw["entities"] and not entities:
+                raise ValueError(
+                    f"None of the {len(raw['entities'])} entities in the reply is "
+                    "usable: each needs an id and a known type"
+                )
         except Exception as exc:
             if not settings.allow_extraction_fallback:
                 raise
             method = f"fallback ({type(exc).__name__})"
+            error = settings.redact(f"{type(exc).__name__}: {exc}")[:300]
+            logger.warning(
+                "Model extraction failed for %s, using the regex fallback: %s",
+                doc.doc_id, error,
+            )
             entities, relationships = fallback_extract(doc)
 
         latency_ms = (time.perf_counter() - started) * 1000
-        rejected = list(self._rejected)
+        # Only a normalised model response rejects facts. For a fallback result,
+        # anything held here belongs to an earlier document or to a response that
+        # was abandoned part-way.
+        rejected = [] if _is_fallback(method) else list(self._rejected)
 
-        self._write_cache(
-            key,
-            {
-                "doc_id": doc.doc_id,
-                "method": method,
-                "entities": [asdict(e) for e in entities],
-                "relationships": [asdict(r) for r in relationships],
-                "rejected": rejected,
-            },
-        )
+        # A fallback result is a stop-gap for an outage. Caching it would keep
+        # the degraded graph after the model recovers.
+        if not _is_fallback(method):
+            self._write_cache(
+                key,
+                {
+                    "doc_id": doc.doc_id,
+                    "method": method,
+                    "entities": [asdict(e) for e in entities],
+                    "relationships": [asdict(r) for r in relationships],
+                    "rejected": rejected,
+                },
+            )
 
         return DocumentExtraction(
             doc_id=doc.doc_id,
@@ -389,4 +438,5 @@ class SemanticExtractor:
             method=method,
             latency_ms=round(latency_ms, 2),
             rejected=rejected,
+            error=error,
         )
