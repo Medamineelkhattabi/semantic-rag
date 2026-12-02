@@ -10,16 +10,53 @@ import {
   Target,
 } from 'lucide-react'
 import type { BasicResult, SemanticResult } from '../types'
-import { Badge, Card, SectionTitle, Stat, TypePill, ms } from './ui'
+import { Badge, Card, ErrorNotice, SectionTitle, Stat, TypePill, ms } from './ui'
 
-function AnswerBlock({ text, tone }: { text: string; tone: 'basic' | 'semantic' }) {
+function AnswerBlock({
+  text,
+  tone,
+  truncated,
+}: {
+  text: string
+  tone: 'basic' | 'semantic'
+  truncated: boolean
+}) {
   const ring = tone === 'basic' ? 'border-amber-300' : 'border-emerald-300'
   return (
     <div className={`rounded-lg border ${ring} bg-slate-50 px-4 py-3`}>
-      <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-slate-800">
+      <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-slate-800">
         {text || '—'}
       </p>
+      {truncated ? (
+        <p className="mt-2 text-[12px] text-rose-700">
+          Cut off: the model reached its token limit (LLM_MAX_TOKENS).
+        </p>
+      ) : null}
     </div>
+  )
+}
+
+/** Stands in for a column whose pipeline produced no answer. */
+export function FailedColumn({
+  title,
+  error,
+  onRetry,
+}: {
+  title: string
+  error: string
+  onRetry: () => void
+}) {
+  return (
+    <Card className="flex flex-col gap-4 p-5">
+      <h3 className="text-[15px] font-semibold text-slate-900">{title}</h3>
+      <ErrorNotice
+        title="No answer: this pipeline failed"
+        actionLabel="Run both again"
+        onAction={onRetry}
+      >
+        {error || 'No error message was returned.'}
+      </ErrorNotice>
+    </Card>
   )
 }
 
@@ -74,7 +111,7 @@ function LatencyRow({ latency }: { latency: Record<string, number | undefined> }
 /* ------------------------------------------------------------------ */
 export function BasicColumn({ result }: { result: BasicResult }) {
   return (
-    <Card className="flex flex-col gap-4 p-5">
+    <Card className="flex min-w-0 flex-col gap-4 p-5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
@@ -93,7 +130,11 @@ export function BasicColumn({ result }: { result: BasicResult }) {
         </Badge>
       </div>
 
-      <AnswerBlock text={result.answer} tone="basic" />
+      <AnswerBlock
+        text={result.answer}
+        tone="basic"
+        truncated={result.stats.finish_reason === 'length'}
+      />
 
       <div className="grid grid-cols-3 gap-2">
         <Stat label="Chunks" value={result.chunks.length} />
@@ -162,7 +203,7 @@ export function BasicColumn({ result }: { result: BasicResult }) {
 /* ------------------------------------------------------------------ */
 export function SemanticColumn({ result }: { result: SemanticResult }) {
   return (
-    <Card className="flex flex-col gap-4 p-5">
+    <Card className="flex min-w-0 flex-col gap-4 p-5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
@@ -181,7 +222,11 @@ export function SemanticColumn({ result }: { result: SemanticResult }) {
         </Badge>
       </div>
 
-      <AnswerBlock text={result.answer} tone="semantic" />
+      <AnswerBlock
+        text={result.answer}
+        tone="semantic"
+        truncated={result.stats.finish_reason === 'length'}
+      />
 
       <div className="grid grid-cols-3 gap-2">
         <Stat label="Facts" value={result.relationships.length} sub={`${result.relationships.filter((r) => r.onPath).length} on path`} />
@@ -231,7 +276,9 @@ export function SemanticColumn({ result }: { result: SemanticResult }) {
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[13px] text-slate-800">{path.chain}</span>
+                <span className="min-w-0 break-words font-mono text-[13px] text-slate-800">
+                  {path.chain}
+                </span>
                 <span className="shrink-0 rounded bg-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600">
                   {path.hops} hops
                 </span>
@@ -246,7 +293,7 @@ export function SemanticColumn({ result }: { result: SemanticResult }) {
         </div>
       </div>
 
-      <Collapsible title="Relationships used" count={result.relationships.length}>
+      <Collapsible title="Relationships in the prompt" count={result.relationships.length}>
         <div className="flex max-h-64 flex-col gap-1 overflow-y-auto">
           {result.relationships.map((rel, index) => (
             <div

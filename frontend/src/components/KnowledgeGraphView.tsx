@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import {
   Background,
   BackgroundVariant,
@@ -10,6 +10,8 @@ import {
   ReactFlowProvider,
   useEdgesState,
   useNodesState,
+  useReactFlow,
+  useStore,
   type Edge,
   type Node,
   type NodeProps,
@@ -27,6 +29,8 @@ export const COLUMN_ORDER = [
   'Contract',
   'Risk',
 ]
+
+const FIT_VIEW = { padding: 0.08 }
 
 export const COLUMN_WIDTH = 232
 export const ROW_HEIGHT = 74
@@ -180,9 +184,11 @@ export function buildLayout(payload: GraphPayload, path: GraphPath | null) {
 function GraphInner({
   payload,
   path,
+  minimap,
 }: {
   payload: GraphPayload
   path: GraphPath | null
+  minimap: boolean
 }) {
   const layout = useMemo(() => buildLayout(payload, path), [payload, path])
   const [nodes, setNodes, onNodesChange] = useNodesState(layout.nodes)
@@ -192,6 +198,14 @@ function GraphInner({
     setNodes(layout.nodes)
     setEdges(layout.edges)
   }, [layout, setNodes, setEdges])
+
+  // The initial fit does not follow later size changes (window resize, rotation).
+  const { fitView } = useReactFlow()
+  const width = useStore((state) => state.width)
+  const height = useStore((state) => state.height)
+  useEffect(() => {
+    if (width && height) fitView(FIT_VIEW)
+  }, [width, height, fitView])
 
   const nodeColor = useCallback((node: Node) => {
     const type = (node.data as unknown as EntityNodeData)?.type ?? 'Unknown'
@@ -206,7 +220,7 @@ function GraphInner({
       onEdgesChange={onEdgesChange}
       nodeTypes={nodeTypes}
       fitView
-      fitViewOptions={{ padding: 0.18 }}
+      fitViewOptions={FIT_VIEW}
       minZoom={0.15}
       maxZoom={2}
       proOptions={{ hideAttribution: true }}
@@ -216,13 +230,15 @@ function GraphInner({
         className="!border-slate-300 !bg-white [&>button]:!border-slate-200 [&>button]:!bg-white [&>button]:!fill-slate-400"
         showInteractive={false}
       />
-      <MiniMap
-        pannable
-        zoomable
-        nodeColor={nodeColor}
-        maskColor="rgba(241,245,249,0.75)"
-        className="!border !border-slate-200 !bg-white"
-      />
+      {minimap ? (
+        <MiniMap
+          pannable
+          zoomable
+          nodeColor={nodeColor}
+          maskColor="rgba(241,245,249,0.75)"
+          className="!border !border-slate-200 !bg-white"
+        />
+      ) : null}
     </ReactFlow>
   )
 }
@@ -236,58 +252,37 @@ export function KnowledgeGraphView({
   path: GraphPath | null
   height?: number
 }) {
-  const [showLegend, setShowLegend] = useState(true)
-
   return (
-    <div
-      className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
-      style={{ height }}
-    >
-      <ReactFlowProvider>
-        <GraphInner payload={payload} path={path} />
-      </ReactFlowProvider>
-
-      {showLegend ? (
-        <div className="absolute right-3 top-3 rounded-lg border border-slate-200 bg-white/95 px-3 py-2 backdrop-blur">
-          <div className="mb-1.5 flex items-center justify-between gap-4">
-            <span className="text-[12px] font-semibold uppercase tracking-wider text-slate-600">
-              Entity types
-            </span>
-            <button
-              onClick={() => setShowLegend(false)}
-              className="text-[12px] text-slate-600 hover:text-slate-800"
-            >
-              hide
-            </button>
-          </div>
-          <div className="flex flex-col gap-1">
-            {COLUMN_ORDER.map((type) => (
-              <div key={type} className="flex items-center gap-1.5">
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ background: ENTITY_COLORS[type]?.dot }}
-                />
-                <span className="text-[12px] text-slate-600">{type}</span>
-              </div>
-            ))}
-          </div>
-          {path ? (
-            <div className="mt-2 border-t border-slate-200 pt-1.5">
-              <div className="flex items-center gap-1.5">
-                <span className="h-0.5 w-4 bg-emerald-400" />
-                <span className="text-[12px] text-emerald-700">Answer path</span>
-              </div>
-            </div>
-          ) : null}
-        </div>
-      ) : (
-        <button
-          onClick={() => setShowLegend(true)}
-          className="absolute right-3 top-3 rounded-lg border border-slate-200 bg-white/95 px-2 py-1 text-[12px] text-slate-600 backdrop-blur hover:text-slate-800"
-        >
-          legend
-        </button>
-      )}
+    <div className="flex flex-col gap-2">
+      <ul
+        aria-label="Legend"
+        className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-600"
+      >
+        {COLUMN_ORDER.map((type) => (
+          <li key={type} className="flex items-center gap-1.5">
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ background: ENTITY_COLORS[type]?.dot }}
+            />
+            {type}
+          </li>
+        ))}
+        {path ? (
+          <li className="flex items-center gap-1.5 text-emerald-700">
+            <span className="h-0.5 w-4 bg-emerald-500" />
+            Highlighted path
+          </li>
+        ) : null}
+      </ul>
+      <div
+        className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+        style={{ height }}
+      >
+        <ReactFlowProvider>
+          {/* The overview map only fits without covering nodes in the tall view. */}
+          <GraphInner payload={payload} path={path} minimap={height >= 600} />
+        </ReactFlowProvider>
+      </div>
     </div>
   )
 }
