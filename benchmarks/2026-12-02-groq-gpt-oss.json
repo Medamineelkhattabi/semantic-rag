@@ -33,7 +33,7 @@
           "05-risk-register"
         ],
         "missed_keypoints": [],
-        "answer": "**Risk Râ17 (Singleâsource dependency)**  \n- **Severity:** Critical  \n- **Current status:** Openâ¯ââ¯mitigation overdue  \n\n*Chain of relationships:*  \nRisk Râ17 is listed in the Risk Register (chunkâ¯05âriskâregister::c001) where its severity is recorded as **Critical** and its status as **Openâ¯ââ¯mitigation overdue**. The same entry notes that Râ17 is the highestâseverity open supplyâchain risk in FY2027 and was escalated to the Board in Aprilâ¯2027.  \n\n[05-risk-register::c001]",
+        "answer": "**Risk R‑17 (Single‑source dependency)**  \n- **Severity:** Critical  \n- **Current status:** Open — mitigation overdue  \n\n*Chain of relationships:*  \nRisk R‑17 is listed in the Risk Register (chunk 05‑risk‑register::c001) where its severity is recorded as **Critical** and its status as **Open — mitigation overdue**. The same entry notes that R‑17 is the highest‑severity open supply‑chain risk in FY2027 and was escalated to the Board in April 2027.  \n\n[05-risk-register::c001]",
         "error": "",
         "truncated": false
       },
@@ -67,7 +67,7 @@
           "05-risk-register"
         ],
         "missed_keypoints": [],
-        "answer": "**Risk Râ17**\n\n- **Severity:** Critical  \n- **Current status:** Openâ¯ââ¯mitigation overdue  \n\nThese details are taken directly from the risk register entry for Râ17 in source [05-risk-register].",
+        "answer": "**Risk R‑17**\n\n- **Severity:** Critical  \n- **Current status:** Open — mitigation overdue  \n\nThese details are taken directly from the risk register entry for R‑17 in source [05-risk-register].",
         "error": "",
         "truncated": false
       }
@@ -105,7 +105,7 @@
           "01-project-portfolio"
         ],
         "missed_keypoints": [],
-        "answer": "**Programme director of Project Phoenix:** Elenaâ¯Vasquez  \n**Chain of relationships:**  \n1. Projectâ¯Phoenix â Programme director â Elenaâ¯Vasquez  \n\nSources: [12-programme-status-phoenix], [07-employee-directory], [01-project-portfolio]",
+        "answer": "**Programme director of Project Phoenix:** Elena Vasquez  \n**Chain of relationships:**  \n1. Project Phoenix → Programme director → Elena Vasquez  \n\nSources: [12-programme-status-phoenix], [07-employee-directory], [01-project-portfolio]",
         "error": "",
         "truncated": false
       },
@@ -139,7 +139,7 @@
           "01-project-portfolio"
         ],
         "missed_keypoints": [],
-        "answer": "The programme director of Projectâ¯Phoenix is **Elenaâ¯Vasquez**.  \nChain of relationships: Projectâ¯Phoenix â[directs]ââ¯Elenaâ¯Vasquezã01-project-portfolioãã07-employee-directoryã",
+        "answer": "The programme director of Project Phoenix is **Elena Vasquez**.  \nChain of relationships: Project Phoenix ←[directs]← Elena Vasquez【01-project-portfolio】【07-employee-directory】",
         "error": "",
         "truncated": false
       }
@@ -176,7 +176,7 @@
           "04-contract-register"
         ],
         "missed_keypoints": [],
-        "answer": "The total contract value of contract **Câ2048** is **EURâ¯31.4â¯million**, and it expires on **2028â12â31**ã04-contract-register::c001ã.",
+        "answer": "The total contract value of contract **C‑2048** is **EUR 31.4 million**, and it expires on **2028‑12‑31**【04-contract-register::c001】.",
         "error": "",
         "truncated": false
       },
@@ -210,7 +210,7 @@
           "04-contract-register"
         ],
         "missed_keypoints": [],
-        "answer": "**Answer**\n\nContractâ¯Câ2048 has a total value of **EURâ¯31.4â¯million** and it expires on **2028â12â31**.\n\n**Chain of relationships**\n\n1. Contractâ¯Câ2048 â[has total contract value]â EURâ¯31.4â¯million  \n2. Contractâ¯Câ2048 â[has expiry date]â 2028â12â31  \n\nThese facts are taken from the contract register entry for Câ2048ã04-contract-registerã.",
+        "answer": "**Answer**\n\nContract C‑2048 has a total value of **EUR 31.4 million** and it expires on **2028‑12‑31**.\n\n**Chain of relationships**\n\n1. Contract C‑2048 –[has total contract value]→ EUR 31.4 million  \n2. Contract C‑2048 –[has expiry date]→ 2028‑12‑31  \n\nThese facts are taken from the contract register entry for C‑2048【04-contract-register】.",
         "error": "",
         "truncated": false
       }
@@ -247,7 +247,7 @@
           "02-component-register"
         ],
         "missed_keypoints": [],
-        "answer": "**Component Câ31**\n\n- **Unit cost:** EURâ¯88,700  \n- **Lead time:** 31â¯weeks  \n\nThese figures are taken from the component register entry for Câ31 in chunkâ¯02âcomponentâregister::c002. The entry lists the unit cost and lead time directly for this component. [02-component-register::c002]",
+        "answer": "**Component C‑31**\n\n- **Unit cost:** EUR 88,700  \n- **Lead time:** 31 weeks  \n\nThese figures are taken from the component register entry for C‑31 in chunk 02‑component‑register::c002. The entry lists the unit cost and lead time directly for this component. [02-component-register::c002]",
         "error": "",
         "truncated": false
       },
@@ -282,7 +282,7 @@
           "02-component-register"
         ],
         "missed_keypoints": [],
-        "answer": "The unit cost of component **Câ31** is **EURâ¯88,700** and its lead time is **31â¯weeks**ã02-component-registerã.",
+        "answer": "The unit cost of component **C‑31** is **EUR 88,700** and its lead time is **31 weeks**【02-component-register】.",
         "error": "",
         "truncated": false
       }
@@ -320,7 +320,7 @@
           "03-supplier-directory"
         ],
         "missed_keypoints": [],
-        "answer": "**Cygnus Aerospace Ltd**\n\n- **Onâtime delivery (rolling 12â¯months):** 78.2â¯%  \n- **Supplier performance rating:**â¯C (Marginal, corrective action in progress)  \n\n*Chain of relationships:*  \nSupplier Directory â Cygnus Aerospace Ltd entry (documentâ¯[03âsupplier-directory::c003]).",
+        "answer": "**Cygnus Aerospace Ltd**\n\n- **On‑time delivery (rolling 12 months):** 78.2 %  \n- **Supplier performance rating:** C (Marginal, corrective action in progress)  \n\n*Chain of relationships:*  \nSupplier Directory → Cygnus Aerospace Ltd entry (document [03‑supplier-directory::c003]).",
         "error": "",
         "truncated": false
       },
@@ -354,7 +354,7 @@
           "03-supplier-directory"
         ],
         "missed_keypoints": [],
-        "answer": "**Cygnus Aerospace Ltd**  \n- **Onâtime delivery performance:** 78.2â¯% (rolling 12â¯months)  \n- **Supplier performance rating:**â¯C (Marginal, corrective action in progress)  \n\n*Chain of relationships:* Cygnusâ¯Aerospaceâ¯Ltd â [03âsupplierâdirectory] â performance metrics. [03âsupplierâdirectory]",
+        "answer": "**Cygnus Aerospace Ltd**  \n- **On‑time delivery performance:** 78.2 % (rolling 12 months)  \n- **Supplier performance rating:** C (Marginal, corrective action in progress)  \n\n*Chain of relationships:* Cygnus Aerospace Ltd → [03‑supplier‑directory] → performance metrics. [03‑supplier‑directory]",
         "error": "",
         "truncated": false
       }
@@ -394,7 +394,7 @@
           "02-component-register"
         ],
         "missed_keypoints": [],
-        "answer": "Projectâ¯Phoenix uses componentâ¯Câ17 as its inertial navigation element.  \nComponentâ¯Câ17 is supplied by **Alpha Precision Systems**.\n\n**Chain of relationships**  \n1. Projectâ¯Phoenix â uses componentâ¯Câ17ã01-project-portfolio::c002ã  \n2. Componentâ¯Câ17 â supplied by Alpha Precision Systemsã02-component-register::c001ã",
+        "answer": "Project Phoenix uses component C‑17 as its inertial navigation element.  \nComponent C‑17 is supplied by **Alpha Precision Systems**.\n\n**Chain of relationships**  \n1. Project Phoenix → uses component C‑17【01-project-portfolio::c002】  \n2. Component C‑17 → supplied by Alpha Precision Systems【02-component-register::c001】",
         "error": "",
         "truncated": false
       },
@@ -429,7 +429,7 @@
           "02-component-register"
         ],
         "missed_keypoints": [],
-        "answer": "The inertial navigation component used by Projectâ¯Phoenix is component **Câ17**, and it is supplied by **Alpha Precision Systems**.\n\n**Chain of relationships**\n\n1. Projectâ¯Phoenix **uses** componentâ¯Câ17â[01âprojectâportfolio]  \n2. Componentâ¯Câ17 **is supplied by** Alpha Precision Systemsâ[02âcomponentâregister]",
+        "answer": "The inertial navigation component used by Project Phoenix is component **C‑17**, and it is supplied by **Alpha Precision Systems**.\n\n**Chain of relationships**\n\n1. Project Phoenix **uses** component C‑17 [01‑project‑portfolio]  \n2. Component C‑17 **is supplied by** Alpha Precision Systems [02‑component‑register]",
         "error": "",
         "truncated": false
       }
@@ -471,7 +471,7 @@
         "missed_keypoints": [
           "C-2048"
         ],
-        "answer": "The context does not specify which contract governs Alpha Precision Systems, the supplier of componentâ¯Câ17. The supplier is identified in the component register (02âcomponentâregister::c001), but no contract entry in the contract register references Alpha Precision Systems. Therefore the required contract information is missing.",
+        "answer": "The context does not specify which contract governs Alpha Precision Systems, the supplier of component C‑17. The supplier is identified in the component register (02‑component‑register::c001), but no contract entry in the contract register references Alpha Precision Systems. Therefore the required contract information is missing.",
         "error": "",
         "truncated": false
       },
@@ -506,7 +506,7 @@
           "03-supplier-directory"
         ],
         "missed_keypoints": [],
-        "answer": "The supplier of component **Câ17** is **Alpha Precision Systems**, and that supplier relationship is governed by **contractâ¯Câ2048**.\n\n**Chain of relationships**\n\n1. **Câ17** â[supplied_by]â **Alpha Precision Systems**  \n2. **Alpha Precision Systems** â[governed_by]â **Câ2048**\n\nSources: [02-component-register] Câ17, [03-supplier-directory] SUPâALPHA.",
+        "answer": "The supplier of component **C‑17** is **Alpha Precision Systems**, and that supplier relationship is governed by **contract C‑2048**.\n\n**Chain of relationships**\n\n1. **C‑17** –[supplied_by]→ **Alpha Precision Systems**  \n2. **Alpha Precision Systems** –[governed_by]→ **C‑2048**\n\nSources: [02-component-register] C‑17, [03-supplier-directory] SUP‑ALPHA.",
         "error": "",
         "truncated": false
       }
@@ -549,7 +549,7 @@
         "missed_keypoints": [
           "Alpha Precision Systems"
         ],
-        "answer": "Samuelâ¯Okonkwo holds procurement accountability for contract **Câ2048**ã07-employee-directory::c002ã.  \nThe supplied documents do not specify which supplier is governed by contractâ¯Câ2048, so that information is missing from the context.",
+        "answer": "Samuel Okonkwo holds procurement accountability for contract **C‑2048**【07-employee-directory::c002】.  \nThe supplied documents do not specify which supplier is governed by contract C‑2048, so that information is missing from the context.",
         "error": "",
         "truncated": false
       },
@@ -584,7 +584,7 @@
           "03-supplier-directory"
         ],
         "missed_keypoints": [],
-        "answer": "Samuelâ¯Okonkwo manages contract **Câ2048**, and that contract governs the supplier **Alphaâ¯Precisionâ¯Systems**.  \nChain of relationships:  \n\n```\nSamuelâ¯Okonkwo  --[manages_contract]-->  Câ2048  --[governed_by]-->  Alphaâ¯Precisionâ¯Systems\n```  \n\n[03âsupplierâdirectory] and [07âemployeeâdirectory] provide the evidence for these links.",
+        "answer": "Samuel Okonkwo manages contract **C‑2048**, and that contract governs the supplier **Alpha Precision Systems**.  \nChain of relationships:  \n\n```\nSamuel Okonkwo  --[manages_contract]-->  C‑2048  --[governed_by]-->  Alpha Precision Systems\n```  \n\n[03‑supplier‑directory] and [07‑employee‑directory] provide the evidence for these links.",
         "error": "",
         "truncated": false
       }
@@ -627,7 +627,7 @@
           "Borealis Components",
           "C-3120"
         ],
-        "answer": "**Shared component**  \n- Component **Câ22** is used by both Projectâ¯Titan and Projectâ¯Phoenix for regulated power distribution.  \n  - Projectâ¯Titan uses Câ22ã01-project-portfolio::c004ã.  \n  - Projectâ¯Phoenix also uses Câ22ã01-project-portfolio::c002ãã01-project-portfolio::c001ã.  \n\n**Supplier and contract**  \n- The supplied context does not contain any information about the supplier or the contract that covers componentâ¯Câ22.",
+        "answer": "**Shared component**  \n- Component **C‑22** is used by both Project Titan and Project Phoenix for regulated power distribution.  \n  - Project Titan uses C‑22【01-project-portfolio::c004】.  \n  - Project Phoenix also uses C‑22【01-project-portfolio::c002】【01-project-portfolio::c001】.  \n\n**Supplier and contract**  \n- The supplied context does not contain any information about the supplier or the contract that covers component C‑22.",
         "error": "",
         "truncated": false
       },
@@ -663,7 +663,7 @@
           "03-supplier-directory"
         ],
         "missed_keypoints": [],
-        "answer": "**Shared component:**  \n- **Câ22** â the regulated powerâdistribution module used by both projects.\n\n**Supplier covering the component:**  \n- **Borealis Components (Borealis Components GmbH)** supplies Câ22.\n\n**Contract covering the supplier and the component:**  \n- **Contractâ¯Câ3120** governs Borealis Components and therefore covers Câ22.\n\n**Explicit relationship chain**\n\n1. **Project Phoenix** â[uses]â **Câ22**â[01âprojectâportfolio]  \n2. **Câ22** â[supplied_by]â **Borealis Components**â[02âcomponentâregister]  \n3. **Borealis Components** â[governed_by]â **Contractâ¯Câ3120**â[03âsupplierâdirectory]  \n\n4. **Project Titan** â[uses]â **Câ22**â[01âprojectâportfolio]  \n\nThus, component **Câ22** is shared between Project Phoenix and Project Titan, supplied by **Borealis Components**, and covered by **Contractâ¯Câ3120**.",
+        "answer": "**Shared component:**  \n- **C‑22** – the regulated power‑distribution module used by both projects.\n\n**Supplier covering the component:**  \n- **Borealis Components (Borealis Components GmbH)** supplies C‑22.\n\n**Contract covering the supplier and the component:**  \n- **Contract C‑3120** governs Borealis Components and therefore covers C‑22.\n\n**Explicit relationship chain**\n\n1. **Project Phoenix** –[uses]→ **C‑22** [01‑project‑portfolio]  \n2. **C‑22** –[supplied_by]→ **Borealis Components** [02‑component‑register]  \n3. **Borealis Components** –[governed_by]→ **Contract C‑3120** [03‑supplier‑directory]  \n\n4. **Project Titan** –[uses]→ **C‑22** [01‑project‑portfolio]  \n\nThus, component **C‑22** is shared between Project Phoenix and Project Titan, supplied by **Borealis Components**, and covered by **Contract C‑3120**.",
         "error": "",
         "truncated": false
       }
@@ -712,7 +712,7 @@
           "C-2048",
           "R-17"
         ],
-        "answer": "**Supplier responsible for the inertial navigation component (Câ17) used by Projectâ¯Phoenix**  \n- **Supplier:** Alpha Precision Systems (SUPâALPHA) â a precision inertialâsensing manufacturer based in Grenoble, France.  \n  *Source: [03âsupplierâdirectory::c000]*  \n\n**Contract governing that relationship**  \n- The supplied context does not contain any explicit contract name, number, or description that links Alpha Precision Systems to Projectâ¯Phoenix.  \n  *Missing information: contract governing the supplierâprogramme relationship.*  \n\n**Risk associated with that supplier**  \n- The programme status document lists a risk titled âSupply continuity for the inertial navigation elementâ that is carried at enterprise level and has overdue mitigation.  \n  *Source: [12âprogrammeâstatusâphoenix::c003]*  \n\n**Chain of relationships**  \n1. **Projectâ¯Phoenix** requires component **Câ17** (inertial navigation).  \n2. Component **Câ17** is supplied by **Alpha Precision Systems** (SUPâALPHA).  \n3. The risk âSupply continuity for the inertial navigation elementâ is linked to the supplier of Câ17.  \n\nThus, Alpha Precision Systems is the responsible supplier, the contract governing the relationship is not specified in the provided context, and the associated risk is supply continuity for the inertial navigation element.",
+        "answer": "**Supplier responsible for the inertial navigation component (C‑17) used by Project Phoenix**  \n- **Supplier:** Alpha Precision Systems (SUP‑ALPHA) – a precision inertial‑sensing manufacturer based in Grenoble, France.  \n  *Source: [03‑supplier‑directory::c000]*  \n\n**Contract governing that relationship**  \n- The supplied context does not contain any explicit contract name, number, or description that links Alpha Precision Systems to Project Phoenix.  \n  *Missing information: contract governing the supplier‑programme relationship.*  \n\n**Risk associated with that supplier**  \n- The programme status document lists a risk titled “Supply continuity for the inertial navigation element” that is carried at enterprise level and has overdue mitigation.  \n  *Source: [12‑programme‑status‑phoenix::c003]*  \n\n**Chain of relationships**  \n1. **Project Phoenix** requires component **C‑17** (inertial navigation).  \n2. Component **C‑17** is supplied by **Alpha Precision Systems** (SUP‑ALPHA).  \n3. The risk “Supply continuity for the inertial navigation element” is linked to the supplier of C‑17.  \n\nThus, Alpha Precision Systems is the responsible supplier, the contract governing the relationship is not specified in the provided context, and the associated risk is supply continuity for the inertial navigation element.",
         "error": "",
         "truncated": false
       },
@@ -750,7 +750,7 @@
           "05-risk-register"
         ],
         "missed_keypoints": [],
-        "answer": "**Supplier, governing contract, and associated risk for Projectâ¯Phoenixâs inertial navigation component**\n\n| Element | Source |\n|---------|--------|\n| **Supplier** â Alphaâ¯Precisionâ¯Systems | [02âcomponentâregister] (Câ17 is supplied by Alphaâ¯Precisionâ¯Systems) |\n| **Governing contract** â Câ2048 | [03âsupplierâdirectory] (Alphaâ¯Precisionâ¯Systems is governed by contractâ¯Câ2048) |\n| **Associated risk** â Râ17 | [04âcontractâregister] (Contractâ¯Câ2048 has riskâ¯Râ17) |\n\n**Explicit relationship chain**\n\n1. **Projectâ¯Phoenix** uses component **Câ17**.  \n   *[01âprojectâportfolio]*  \n2. Component **Câ17** is **supplied by** **Alphaâ¯Precisionâ¯Systems**.  \n   *[02âcomponentâregister]*  \n3. **Alphaâ¯Precisionâ¯Systems** is **governed by** contract **Câ2048**.  \n   *[03âsupplierâdirectory]*  \n4. Contract **Câ2048** has risk **Râ17**.  \n   *[04âcontractâregister]*  \n\nThus, the inertial navigation component (Câ17) used by Projectâ¯Phoenix is supplied by **Alphaâ¯Precisionâ¯Systems**, the relationship is governed by contract **Câ2048**, and the risk associated with that supplier is **Râ17**.",
+        "answer": "**Supplier, governing contract, and associated risk for Project Phoenix’s inertial navigation component**\n\n| Element | Source |\n|---------|--------|\n| **Supplier** – Alpha Precision Systems | [02‑component‑register] (C‑17 is supplied by Alpha Precision Systems) |\n| **Governing contract** – C‑2048 | [03‑supplier‑directory] (Alpha Precision Systems is governed by contract C‑2048) |\n| **Associated risk** – R‑17 | [04‑contract‑register] (Contract C‑2048 has risk R‑17) |\n\n**Explicit relationship chain**\n\n1. **Project Phoenix** uses component **C‑17**.  \n   *[01‑project‑portfolio]*  \n2. Component **C‑17** is **supplied by** **Alpha Precision Systems**.  \n   *[02‑component‑register]*  \n3. **Alpha Precision Systems** is **governed by** contract **C‑2048**.  \n   *[03‑supplier‑directory]*  \n4. Contract **C‑2048** has risk **R‑17**.  \n   *[04‑contract‑register]*  \n\nThus, the inertial navigation component (C‑17) used by Project Phoenix is supplied by **Alpha Precision Systems**, the relationship is governed by contract **C‑2048**, and the risk associated with that supplier is **R‑17**.",
         "error": "",
         "truncated": false
       }
@@ -798,7 +798,7 @@
         "missed_keypoints": [
           "R-17"
         ],
-        "answer": "**Risk owner:** Yukiâ¯Tanaka  \n**Risk exposure value:**â¯EURâ¯14.8â¯million  \n\n**Chain of relationships**\n\n1. **Projectâ¯Phoenix** uses component **Câ17** as its inertial navigation elementã01-project-portfolio::c002ã.  \n2. The supplier of Câ17 is governed by a contract that includes an exclusivity clause.  \n3. The **risk register entry** for that contract lists a supplyâchain risk with exposure EURâ¯14.8â¯million and assigns ownership to **Yukiâ¯Tanaka**ã05-risk-register::c002ã.",
+        "answer": "**Risk owner:** Yuki Tanaka  \n**Risk exposure value:** EUR 14.8 million  \n\n**Chain of relationships**\n\n1. **Project Phoenix** uses component **C‑17** as its inertial navigation element【01-project-portfolio::c002】.  \n2. The supplier of C‑17 is governed by a contract that includes an exclusivity clause.  \n3. The **risk register entry** for that contract lists a supply‑chain risk with exposure EUR 14.8 million and assigns ownership to **Yuki Tanaka**【05-risk-register::c002】.",
         "error": "",
         "truncated": false
       },
@@ -838,7 +838,7 @@
         "missed_keypoints": [
           "14.8"
         ],
-        "answer": "**Risk ownership chain**\n\n1. **Project Phoenix** uses component **Câ17** as its inertialânavigation module.  \n   â Source: [01âprojectâportfolio] (Project Phoenix uses Câ17)ã01-project-portfolioã  \n2. Component **Câ17** is **supplied by** **Alpha Precision Systems**.  \n   â Source: [02âcomponentâregister] (Câ17 supplied_by Alpha Precision Systems)ã02-component-registerã  \n3. **Alpha Precision Systems** is **governed by** contract **Câ2048**.  \n   â Source: [03âsupplierâdirectory] (Alpha Precision governed by Câ2048)ã03-supplier-directoryã  \n4. Contract **Câ2048** has risk **Râ17**.  \n   â Source: [04âcontractâregister] (Câ2048 has_risk Râ17)ã04-contract-registerã  \n5. Risk **Râ17** is **owned by** **Yuki Tanaka**.  \n   â Source: [05âriskâregister] (Yuki Tanaka owns_risk Râ17)ã05-risk-registerã\n\n**Answer**\n\nThe risk attached to the contract that governs the supplier of Project Phoenixâs inertial navigation module is **Râ17**, and it is owned by **Yuki Tanaka**. The exposure value for risk Râ17 is **not provided in the supplied context**.",
+        "answer": "**Risk ownership chain**\n\n1. **Project Phoenix** uses component **C‑17** as its inertial‑navigation module.  \n   – Source: [01‑project‑portfolio] (Project Phoenix uses C‑17)【01-project-portfolio】  \n2. Component **C‑17** is **supplied by** **Alpha Precision Systems**.  \n   – Source: [02‑component‑register] (C‑17 supplied_by Alpha Precision Systems)【02-component-register】  \n3. **Alpha Precision Systems** is **governed by** contract **C‑2048**.  \n   – Source: [03‑supplier‑directory] (Alpha Precision governed by C‑2048)【03-supplier-directory】  \n4. Contract **C‑2048** has risk **R‑17**.  \n   – Source: [04‑contract‑register] (C‑2048 has_risk R‑17)【04-contract-register】  \n5. Risk **R‑17** is **owned by** **Yuki Tanaka**.  \n   – Source: [05‑risk‑register] (Yuki Tanaka owns_risk R‑17)【05-risk-register】\n\n**Answer**\n\nThe risk attached to the contract that governs the supplier of Project Phoenix’s inertial navigation module is **R‑17**, and it is owned by **Yuki Tanaka**. The exposure value for risk R‑17 is **not provided in the supplied context**.",
         "error": "",
         "truncated": false
       }
@@ -887,7 +887,7 @@
           "R-08",
           "R-24"
         ],
-        "answer": "The context does not provide a specific risk identifier or an explicit statement that the supplyâchain risk described in the risk register is linked to Projectâ¯Titan. Therefore I cannot list a risk that reaches Projectâ¯Titan through its supply chain. The missing information is the risk ID (or name) and the explicit connection to Projectâ¯Titan.",
+        "answer": "The context does not provide a specific risk identifier or an explicit statement that the supply‑chain risk described in the risk register is linked to Project Titan. Therefore I cannot list a risk that reaches Project Titan through its supply chain. The missing information is the risk ID (or name) and the explicit connection to Project Titan.",
         "error": "",
         "truncated": false
       },
@@ -924,7 +924,7 @@
           "04-contract-register"
         ],
         "missed_keypoints": [],
-        "answer": "**Risks that reach Projectâ¯Titan through its supplyâchain links**\n\n| Risk | Supplyâchain chain that brings the risk to Projectâ¯Titan |\n|------|--------------------------------------------------------|\n| **Râ08** | Projectâ¯Titan **uses** componentâ¯Câ31 â Câ31 is **supplied by** Cygnusâ¯Aerospace â the supplier relationship is **governed by** contractâ¯Câ4501 â contractâ¯Câ4501 **has risk** Râ08.  [01âprojectâportfolio] [02âcomponentâregister] [03âsupplierâdirectory] [04âcontractâregister] |\n| **Râ31** | Projectâ¯Titan **uses** componentâ¯Câ31 â Câ31 is **supplied by** Cygnusâ¯Aerospace â the supplier relationship is **governed by** contractâ¯Câ4501 â contractâ¯Câ4501 **has risk** Râ31.  [01âprojectâportfolio] [02âcomponentâregister] [03âsupplierâdirectory] [04âcontractâregister] |\n| **Râ24** | Projectâ¯Titan **uses** componentâ¯Câ22 â Câ22 is **supplied by** Borealisâ¯Components â the supplier relationship is **governed by** contractâ¯Câ3120 â contractâ¯Câ3120 **has risk** Râ24.  [01âprojectâportfolio] [02âcomponentâregister] [03âsupplierâdirectory] [04âcontractâregister] |\n\nThese are the only risks that are linked to Projectâ¯Titan via the documented supplyâchain relationships in the provided context.",
+        "answer": "**Risks that reach Project Titan through its supply‑chain links**\n\n| Risk | Supply‑chain chain that brings the risk to Project Titan |\n|------|--------------------------------------------------------|\n| **R‑08** | Project Titan **uses** component C‑31 → C‑31 is **supplied by** Cygnus Aerospace → the supplier relationship is **governed by** contract C‑4501 → contract C‑4501 **has risk** R‑08.  [01‑project‑portfolio] [02‑component‑register] [03‑supplier‑directory] [04‑contract‑register] |\n| **R‑31** | Project Titan **uses** component C‑31 → C‑31 is **supplied by** Cygnus Aerospace → the supplier relationship is **governed by** contract C‑4501 → contract C‑4501 **has risk** R‑31.  [01‑project‑portfolio] [02‑component‑register] [03‑supplier‑directory] [04‑contract‑register] |\n| **R‑24** | Project Titan **uses** component C‑22 → C‑22 is **supplied by** Borealis Components → the supplier relationship is **governed by** contract C‑3120 → contract C‑3120 **has risk** R‑24.  [01‑project‑portfolio] [02‑component‑register] [03‑supplier‑directory] [04‑contract‑register] |\n\nThese are the only risks that are linked to Project Titan via the documented supply‑chain relationships in the provided context.",
         "error": "",
         "truncated": false
       }
@@ -970,7 +970,7 @@
           "Project Phoenix",
           "Project Vega"
         ],
-        "answer": "The context does not provide the supplier that supplied component **Câ17** (the component affected by incidentâ¯INCâ1042). Without knowing that supplier, we cannot determine which projects are exposed to it. The missing information is the supplierâtoâcomponent mapping for Câ17.",
+        "answer": "The context does not provide the supplier that supplied component **C‑17** (the component affected by incident INC‑1042). Without knowing that supplier, we cannot determine which projects are exposed to it. The missing information is the supplier‑to‑component mapping for C‑17.",
         "error": "",
         "truncated": false
       },
@@ -1008,7 +1008,7 @@
         "missed_keypoints": [
           "Project Vega"
         ],
-        "answer": "**Projects exposed to the supplier involved in incidentâ¯INCâ1042**\n\n- **Projectâ¯Phoenix**\n\n**Relationship chain**\n\n1. **INCâ1042** â âCalibration drift on delivered unitsâ â *affects* component **Câ17**ã06-incident-logã.  \n2. **Câ17** â *supplied_by* **Alpha Precision Systems**ã02-component-registerã.  \n3. **Alpha Precision Systems** â *supplies* component **Câ17** that is *used by* **Projectâ¯Phoenix**ã01-project-portfolioã.  \n\nThus, the only project that is exposed to the supplier (Alpha Precision Systems) involved in incidentâ¯INCâ1042 is **Projectâ¯Phoenix**.",
+        "answer": "**Projects exposed to the supplier involved in incident INC‑1042**\n\n- **Project Phoenix**\n\n**Relationship chain**\n\n1. **INC‑1042** – “Calibration drift on delivered units” – *affects* component **C‑17**【06-incident-log】.  \n2. **C‑17** – *supplied_by* **Alpha Precision Systems**【02-component-register】.  \n3. **Alpha Precision Systems** – *supplies* component **C‑17** that is *used by* **Project Phoenix**【01-project-portfolio】.  \n\nThus, the only project that is exposed to the supplier (Alpha Precision Systems) involved in incident INC‑1042 is **Project Phoenix**.",
         "error": "",
         "truncated": false
       }
@@ -1057,7 +1057,7 @@
           "Delta Microwave",
           "Project Aurora"
         ],
-        "answer": "**Exportâcontrol risk in the supply chain**\n\n- **Risk:** Râ42 â an exportâcontrol risk that is linked to a commercial instrument (contract) and is owned by Annaâ¯Kowalski.  \n  *Source: [05-risk-register::c006]*\n\n**Chain of relationships**\n\n1. **Risk Râ42** is an exportâcontrol risk that arises from the supplierâs responsibility for export authorisations.  \n2. The risk is attached to a contract managed by Annaâ¯Kowalski (either Câ4501 or Câ5077).  \n3. The contract is governed by a commercial instrument that in turn is linked to a supplier (the supplier that provides the goods or services covered by the contract).  \n4. The supplierâs activities ultimately affect the project that the contract supports (the project that the supplierâs goods or services are intended for).\n\n**Missing information**\n\n- The specific supplier that the risk stems from is not named in the supplied context.  \n- The specific project that the supplierâs goods or services ultimately affect is also not named in the supplied context.  \n\nThus, while we can identify the exportâcontrol risk (Râ42) and its ownership, the supplier and project details are not provided in the available documents.",
+        "answer": "**Export‑control risk in the supply chain**\n\n- **Risk:** R‑42 – an export‑control risk that is linked to a commercial instrument (contract) and is owned by Anna Kowalski.  \n  *Source: [05-risk-register::c006]*\n\n**Chain of relationships**\n\n1. **Risk R‑42** is an export‑control risk that arises from the supplier’s responsibility for export authorisations.  \n2. The risk is attached to a contract managed by Anna Kowalski (either C‑4501 or C‑5077).  \n3. The contract is governed by a commercial instrument that in turn is linked to a supplier (the supplier that provides the goods or services covered by the contract).  \n4. The supplier’s activities ultimately affect the project that the contract supports (the project that the supplier’s goods or services are intended for).\n\n**Missing information**\n\n- The specific supplier that the risk stems from is not named in the supplied context.  \n- The specific project that the supplier’s goods or services ultimately affect is also not named in the supplied context.  \n\nThus, while we can identify the export‑control risk (R‑42) and its ownership, the supplier and project details are not provided in the available documents.",
         "error": "",
         "truncated": false
       },
@@ -1099,7 +1099,7 @@
           "Delta Microwave",
           "Project Aurora"
         ],
-        "answer": "The supplied context does not identify any risk that is explicitly described as an âexportâcontrolâ risk. Consequently, there is no information available to determine which supplier it would stem from or which project it would ultimately affect.",
+        "answer": "The supplied context does not identify any risk that is explicitly described as an “export‑control” risk. Consequently, there is no information available to determine which supplier it would stem from or which project it would ultimately affect.",
         "error": "",
         "truncated": false
       }
@@ -1145,7 +1145,7 @@
         "missed_keypoints": [
           "Cygnus Aerospace"
         ],
-        "answer": "The context does not provide the supplier name or the mapping between a supplier and contractâ¯Câ4501, so I cannot identify which supplier has more than one risk recorded against its governing contract. The contract register does show that contractâ¯Câ4501 has two risks (Râ31 and Râ08), but the supplier associated with that contract is not specified in the supplied material.",
+        "answer": "The context does not provide the supplier name or the mapping between a supplier and contract C‑4501, so I cannot identify which supplier has more than one risk recorded against its governing contract. The contract register does show that contract C‑4501 has two risks (R‑31 and R‑08), but the supplier associated with that contract is not specified in the supplied material.",
         "error": "",
         "truncated": false
       },
@@ -1181,7 +1181,7 @@
           "05-risk-register"
         ],
         "missed_keypoints": [],
-        "answer": "**Supplier with multiple risks on its governing contract**\n\n- **Supplier:** Cygnusâ¯Aerospace  \n- **Governing contract:** Câ4501  \n- **Risks recorded against that contract:** Râ08 and Râ31  \n\n**Relationship chain**\n\nCygnusâ¯Aerospace **governed_by** Câ4501 **has_risk** Râ08  \nCygnusâ¯Aerospace **governed_by** Câ4501 **has_risk** Râ31  \n\nSources: [03âsupplierâdirectory] (Cygnus governed by Câ4501) and [04âcontractâregister] (Câ4501 has risks Râ08 and Râ31).",
+        "answer": "**Supplier with multiple risks on its governing contract**\n\n- **Supplier:** Cygnus Aerospace  \n- **Governing contract:** C‑4501  \n- **Risks recorded against that contract:** R‑08 and R‑31  \n\n**Relationship chain**\n\nCygnus Aerospace **governed_by** C‑4501 **has_risk** R‑08  \nCygnus Aerospace **governed_by** C‑4501 **has_risk** R‑31  \n\nSources: [03‑supplier‑directory] (Cygnus governed by C‑4501) and [04‑contract‑register] (C‑4501 has risks R‑08 and R‑31).",
         "error": "",
         "truncated": false
       }
