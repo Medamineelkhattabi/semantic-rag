@@ -29,7 +29,7 @@ export function QueryPanel({
 
   return (
     <Card className="p-5">
-      <div className="flex items-start gap-3">
+      <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap">
         <Search className="mt-2.5 h-4 w-4 shrink-0 text-slate-600" />
         <textarea
           value={value}
@@ -38,8 +38,10 @@ export function QueryPanel({
             if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) submit()
           }}
           rows={2}
-          placeholder="Ask one question — it runs through both pipelines on the same corpus and the same LLM…"
-          className="min-h-[52px] flex-1 resize-y rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-[15px] text-slate-800 outline-none transition placeholder:text-slate-600 focus:border-sky-400/40 focus:ring-1 focus:ring-sky-400/20"
+          maxLength={1000}
+          aria-label="Question"
+          placeholder="Ask one question — it runs through both pipelines (Ctrl+Enter to send)"
+          className="min-h-[52px] min-w-0 flex-1 resize-y rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-[15px] text-slate-800 outline-none transition placeholder:text-slate-600 focus:border-sky-400/40 focus:ring-1 focus:ring-sky-400/20"
         />
         <button
           onClick={submit}

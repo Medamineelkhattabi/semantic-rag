@@ -26,17 +26,11 @@ from ..config import settings
 from ..dataset.corpus import Document, load_corpus
 from ..embeddings import EmbeddingClient, get_embedder
 from ..llm import LLMClient, get_llm
+from ..matching import contains_term
+from ..prompting import ANSWER_SYSTEM_PROMPT, answer_messages  # noqa: F401
 from .extraction import SemanticExtractor
 from .graph import GraphEdge, PathStep, SemanticGraph
 from .ontology import ROLE_RELATIONS
-
-ANSWER_SYSTEM_PROMPT = (
-    "You are an enterprise knowledge assistant for Helios Aerospace. "
-    "Answer strictly from the supplied context. "
-    "If the context does not contain enough information to answer fully, say "
-    "exactly which part is missing. Never invent identifiers, names or figures. "
-    "Cite the source document ids you relied on in square brackets."
-)
 
 #: Words that signal which entity type the question is asking *for*.
 TYPE_HINTS: Dict[str, Tuple[str, ...]] = {
@@ -152,7 +146,7 @@ class SemanticRagPipeline:
     # ------------------------------------------------------------------
     def build(self, documents: Optional[List[Document]] = None) -> Dict[str, Any]:
         started = time.perf_counter()
-        self.documents = documents or load_corpus()
+        self.documents = load_corpus() if documents is None else documents
         self._doc_index = {d.doc_id: d for d in self.documents}
         self._sections = {d.doc_id: split_sections(d) for d in self.documents}
 
@@ -207,7 +201,7 @@ class SemanticRagPipeline:
             if node.type == "Project":
                 candidates.add(node.name.lower().replace("project ", ""))
             for candidate in candidates:
-                if len(candidate) >= 4 and candidate in lowered:
+                if len(candidate) >= 4 and contains_term(lowered, candidate):
                     found[node.id] = SeedEntity(
                         id=node.id, name=node.name, type=node.type,
                         score=0.95, method="alias",
@@ -401,7 +395,8 @@ class SemanticRagPipeline:
                 matched = [
                     entity_id
                     for entity_id, name in names.items()
-                    if entity_id.lower() in haystack or name.lower() in haystack
+                    if contains_term(haystack, entity_id.lower())
+                    or contains_term(haystack, name.lower())
                 ]
                 if not matched:
                     continue
@@ -491,12 +486,20 @@ class SemanticRagPipeline:
 
         def cited(path: List[PathStep]) -> int:
             nodes = {path[0].source} | {step.target for step in path}
-            return sum(1 for node in nodes if node.lower() in lowered)
+            return sum(1 for node in nodes if contains_term(lowered, node.lower()))
 
         return sorted(paths, key=cited, reverse=True)
 
     # ------------------------------------------------------------------
     def answer(self, question: str, hops: Optional[int] = None) -> SemanticRagResult:
+        if not self.graph.nodes:
+            # Answering from an empty context would score as a retrieval miss
+            # when nothing was retrievable in the first place.
+            raise RuntimeError(
+                "The knowledge graph is empty: extraction produced no entities. "
+                "Check the extraction model and rebuild."
+            )
+
         total_started = time.perf_counter()
 
         link_started = time.perf_counter()
@@ -556,18 +559,7 @@ class SemanticRagPipeline:
         )
         expand_ms = (time.perf_counter() - expand_started) * 1000
 
-        prompt = (
-            f"Context:\n\n{context}\n\n"
-            f"Question: {question}\n\n"
-            "Answer using only the context above. When the answer follows a chain "
-            "of relationships, state the chain explicitly."
-        )
-        answer_text, meta = self.llm.chat(
-            [
-                {"role": "system", "content": ANSWER_SYSTEM_PROMPT},
-                {"role": "user", "content": prompt},
-            ]
-        )
+        answer_text, meta = self.llm.chat(answer_messages(context, question))
 
         # Several chains can be equally well-formed (Phoenix reaches a risk via
         # both C-17/Alpha and C-22/Borealis), so structural ranking alone leaves
@@ -608,6 +600,7 @@ class SemanticRagPipeline:
                 "context_chars": len(context),
                 "max_hops": hops or settings.graph_max_hops,
                 "llm_model": meta.get("model"),
+                "finish_reason": meta.get("finish_reason"),
                 "prompt_tokens": meta.get("prompt_tokens"),
                 "completion_tokens": meta.get("completion_tokens"),
             },

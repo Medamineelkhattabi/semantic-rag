@@ -128,7 +128,7 @@ def test_aggregate_means():
 def test_aggregate_empty():
     summary = aggregate([])
     assert summary["questions"] == 0
-    assert summary["precision"] == 0.0
+    assert summary["precision"] is None  # no result is not a score of zero
 
 
 def test_aggregate_by_difficulty():
@@ -162,7 +162,7 @@ def test_aggregate_all_errored_reports_zero_questions():
     summary = aggregate([_errored(), _errored()])
     assert summary["questions"] == 0
     assert summary["errored"] == 2
-    assert summary["precision"] == 0.0
+    assert summary["precision"] is None
 
 
 def test_aggregate_clean_run_reports_no_errors():

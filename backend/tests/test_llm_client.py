@@ -132,6 +132,31 @@ def test_chat_does_not_retry_client_error(monkeypatch):
     assert calls["n"] == 1
 
 
+def test_retry_waits_as_long_as_the_server_asks(monkeypatch):
+    """A tokens-per-minute limit names the pause; a shorter one wastes an attempt."""
+    from app import llm as llm_module
+
+    pauses = []
+    monkeypatch.setattr(llm_module.time, "sleep", pauses.append)
+    replies = iter(
+        [
+            httpx.Response(429, text="slow down", headers={"retry-after": "17"}),
+            httpx.Response(
+                429, text="slow down", headers={"retry-after": "not a number"}
+            ),
+            httpx.Response(503, text="busy", headers={"retry-after": "100000"}),
+            httpx.Response(200, json=_completion("done")),
+        ]
+    )
+    transport = httpx.MockTransport(lambda _request: next(replies))
+
+    text, _meta = _client(transport).chat([{"role": "user", "content": "x"}])
+
+    base = llm_module.settings.llm_retry_base_delay
+    assert text == "done"
+    assert pauses == [17.0, base * 2, llm_module.MAX_RETRY_AFTER]
+
+
 def test_retryable_statuses_cover_saturation_codes():
     assert {429, 503, 502, 504}.issubset(RETRYABLE_STATUS)
     assert 400 not in RETRYABLE_STATUS

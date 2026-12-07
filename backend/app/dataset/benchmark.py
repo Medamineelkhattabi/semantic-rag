@@ -11,7 +11,7 @@ tolerating a wrong answer.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List
+from typing import List, Optional, Sequence
 
 
 @dataclass
@@ -288,3 +288,30 @@ def get_question(question_id: str) -> BenchmarkQuestion:
     if question_id not in BENCHMARK_BY_ID:
         raise KeyError(f"Unknown benchmark question: {question_id}")
     return BENCHMARK_BY_ID[question_id]
+
+
+class SelectionError(ValueError):
+    """A benchmark selection that names no question, or an unknown one."""
+
+
+def select_questions(
+    question_ids: Optional[Sequence[str]] = None,
+) -> List[BenchmarkQuestion]:
+    """The questions a benchmark run should use.
+
+    ``None`` means the whole benchmark. A list selects exactly those questions,
+    each once and in benchmark order. An empty list or an unknown id is an error:
+    it never widens to the whole benchmark.
+    """
+    if question_ids is None:
+        return list(BENCHMARK)
+    if not question_ids:
+        raise SelectionError(
+            "No benchmark questions selected. Omit the selection to run all of them."
+        )
+    unknown = sorted(set(question_ids) - BENCHMARK_BY_ID.keys())
+    if unknown:
+        listed = ", ".join(repr(question_id) for question_id in unknown)
+        raise SelectionError(f"Unknown benchmark question id(s): {listed}")
+    wanted = set(question_ids)
+    return [question for question in BENCHMARK if question.id in wanted]
