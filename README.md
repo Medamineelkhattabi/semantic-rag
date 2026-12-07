@@ -256,7 +256,7 @@ What this does and does not show:
 
 ### One run with a language model (2026-12-02)
 
-A single run of the backend as committed in `da28c20` (the response charset header
+A single run of the backend as committed in `78d98be` (the response charset header
 described below was added afterwards) on 15 questions, with Groq's OpenAI-compatible
 endpoint: answers by
 `openai/gpt-oss-20b`, extraction by `openai/gpt-oss-120b`, embeddings
